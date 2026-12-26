@@ -1,9 +1,9 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2.0-test",
+  "versionCode": 2,
+  "versionName": "1.1.0",
   "apkUrl": "https://github.com/xjin1070/chijian-quiz/releases/download/v1.1.0-pre.1/chijian-quiz-android-v1.1.0-pre.1.apk",
   "apkSize": 706287,
   "sha256": "285760fbb117cb9ce1a26dc412c7d827a6ce036958db40f98623f30d9fd35710",
-  "notes": "（测试）应用内更新流程验证：发现新版本 → 下载 → 安装。",
+  "notes": "新增应用内更新：启动时自动检查新版本，可一键下载并调起系统安装器；「我的 → 关于」新增「检查更新」按钮；版本号升至 1.1.0。数据不受影响，覆盖安装后学习记录保留。",
   "publishedAt": "2026-12-27"
 }
