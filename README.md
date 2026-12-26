@@ -6,7 +6,7 @@
 
 ## 下载
 
-- **安卓 APK**：见 [Pre-release v1.1.0-pre.1](../../releases/tag/v1.1.0-pre.1) 附件 `chijian-quiz-android-v1.1.0-pre.1.apk`（0.65 MB，685,439 字节，SHA-256 `5F362D4EFC9B28946926106F129F8393DFF82DC0D64C1F349DB71C75875996A8`，Android 8.0+，minSdk 26 / targetSdk 34）。直接下载：<https://github.com/xjin1070/chijian-quiz/releases/download/v1.1.0-pre.1/chijian-quiz-android-v1.1.0-pre.1.apk>
+- **安卓 APK**：见 [Pre-release v1.1.0-pre.1](../../releases/tag/v1.1.0-pre.1) 附件 `chijian-quiz-android-v1.1.0-pre.1.apk`（0.65 MB，686,664 字节，SHA-256 `2EF2E0B5315340A947753D778A8B683954F3535D911366B0DC441F944ED6D98F`，Android 8.0+，minSdk 26 / targetSdk 34）。直接下载：<https://github.com/xjin1070/chijian-quiz/releases/download/v1.1.0-pre.1/chijian-quiz-android-v1.1.0-pre.1.apk>
 - **网页版**：拉取仓库后双击 `打开齿间刷题.cmd`（Windows）或 `刷题软件/index.html`（Chrome / Edge 均可，无需服务器、无需联网）。
 - 学习数据保存在浏览器 localStorage（或安卓 WebView 的 localStorage），换设备前请用「我的 → 导出学习数据」备份 JSON。
 

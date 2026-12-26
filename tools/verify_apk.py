@@ -92,9 +92,11 @@ def main(argv):
             perms = re.findall(r"uses-permission: name='([^']+)'", text)
             print("uses-permission:", perms if perms else "(none)")
             check("INTERNET permission (应用内更新)", "android.permission.INTERNET" in perms)
+            check("ACCESS_NETWORK_STATE permission", "android.permission.ACCESS_NETWORK_STATE" in perms)
             check("REQUEST_INSTALL_PACKAGES permission", "android.permission.REQUEST_INSTALL_PACKAGES" in perms)
             unexpected = [p for p in perms if p not in (
-                "android.permission.INTERNET", "android.permission.REQUEST_INSTALL_PACKAGES")]
+                "android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE",
+                "android.permission.REQUEST_INSTALL_PACKAGES")]
             check("no unexpected permissions", not unexpected, str(unexpected) if unexpected else "")
 
     # ---- zip contents ----
