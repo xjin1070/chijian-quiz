@@ -2,17 +2,21 @@ package com.chijian.quiz;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.SystemClock;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
 import android.view.Window;
@@ -28,13 +32,20 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import org.json.JSONObject;
+
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -53,7 +64,17 @@ public class MainActivity extends Activity {
     private static final String TAG = "ChijianQuiz";
 
     /** 与 versionName 保持一致，JS 桥 AndroidApp.getVersion() 返回该值。 */
-    private static final String VERSION = "1.0.0";
+    private static final String VERSION = "1.1.0";
+
+    /** 与 build.gradle 的 versionCode 保持一致，用于和 update.json 比较。 */
+    private static final int VERSION_CODE = 2;
+
+    /** 应用内更新清单（仓库根目录 update.json）；主源失败时尝试备用 CDN。 */
+    private static final String UPDATE_JSON_URL =
+            "https://raw.githubusercontent.com/xjin1070/chijian-quiz/main/update.json";
+    private static final String UPDATE_JSON_URL_FALLBACK =
+            "https://cdn.jsdelivr.net/gh/xjin1070/chijian-quiz@main/update.json";
+    private static final String UPDATE_AUTHORITY = "com.chijian.quiz.update";
 
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://appassets.androidplatform.net/assets/www/index.html";
@@ -72,6 +93,8 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> filePathCallback;
     private long lastBackPressedAt = 0L;
     private boolean debuggable = false;
+    private boolean updateCheckRunning = false;
+    private File pendingInstallFile;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -88,6 +111,8 @@ public class MainActivity extends Activity {
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl(START_URL);
         }
+        // 应用内更新：启动后静默检查一次（失败不打扰）
+        webView.postDelayed(() -> checkForUpdate(false), 1500L);
     }
 
     /* ------------------------------------------------------------------ *
@@ -392,6 +417,17 @@ public class MainActivity extends Activity {
         public String getVersion() {
             return VERSION;
         }
+
+        @JavascriptInterface
+        public String getVersionCode() {
+            return String.valueOf(VERSION_CODE);
+        }
+
+        /** 网页「检查更新」按钮调用：走与启动时相同的检查流程，并给出结果提示。 */
+        @JavascriptInterface
+        public void checkUpdate() {
+            runOnUiThread(() -> checkForUpdate(true));
+        }
     }
 
     /** API 29+：MediaStore.Downloads → 公共 Download/齿间刷题/ */
@@ -480,6 +516,345 @@ public class MainActivity extends Activity {
     }
 
     /* ------------------------------------------------------------------ *
+     * 应用内更新：update.json → 弹窗提示 → 下载 APK → 拉起系统安装器
+     * ------------------------------------------------------------------ */
+
+    private static final class UpdateInfo {
+        int versionCode;
+        String versionName;
+        String apkUrl;
+        String sha256;
+        String notes;
+        long apkSize;
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean isNetworkAvailable() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm == null) {
+                return false;
+            }
+            NetworkInfo ni = cm.getActiveNetworkInfo();
+            return ni != null && ni.isConnected();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /**
+     * 检查更新。userInitiated=false：启动时静默检查，失败不提示；
+     * userInitiated=true：网页「检查更新」触发，会提示 “已是最新版本 / 检查失败”。
+     */
+    private void checkForUpdate(final boolean userInitiated) {
+        if (updateCheckRunning) {
+            return;
+        }
+        if (!isNetworkAvailable()) {
+            if (userInitiated) {
+                showToast("当前无网络连接，无法检查更新");
+            }
+            return;
+        }
+        updateCheckRunning = true;
+        if (userInitiated) {
+            showToast("正在检查更新…");
+        }
+        new Thread(() -> {
+            final UpdateInfo info = fetchUpdateInfo();
+            runOnUiThread(() -> {
+                updateCheckRunning = false;
+                if (info == null) {
+                    if (userInitiated) {
+                        showToast("检查更新失败：无法获取更新信息");
+                    }
+                    return;
+                }
+                if (info.versionCode > VERSION_CODE) {
+                    showUpdateDialog(info);
+                } else if (userInitiated) {
+                    showToast("已是最新版本 v" + VERSION);
+                }
+            });
+        }, "chijian-update-check").start();
+    }
+
+    /** 读取 update.json（主源 + 备用 CDN），解析失败返回 null。 */
+    private UpdateInfo fetchUpdateInfo() {
+        String[] urls = new String[]{UPDATE_JSON_URL, UPDATE_JSON_URL_FALLBACK};
+        for (String url : urls) {
+            String body = httpGetText(url);
+            if (body == null) {
+                continue;
+            }
+            try {
+                JSONObject o = new JSONObject(body.trim());
+                UpdateInfo info = new UpdateInfo();
+                info.versionCode = o.optInt("versionCode", 0);
+                info.versionName = o.optString("versionName", "");
+                info.apkUrl = o.optString("apkUrl", "");
+                info.sha256 = o.optString("sha256", "");
+                info.notes = o.optString("notes", "");
+                info.apkSize = o.optLong("apkSize", 0L);
+                if (info.versionCode > 0 && info.apkUrl.startsWith("https://")) {
+                    return info;
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "update.json 解析失败: " + url, e);
+            }
+        }
+        return null;
+    }
+
+    private static String httpGetText(String url) {
+        HttpURLConnection conn = null;
+        try {
+            conn = openFollowingRedirects(url, 8000);
+            if (conn.getResponseCode() != 200) {
+                return null;
+            }
+            InputStream in = conn.getInputStream();
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int n;
+            int total = 0;
+            try {
+                while ((n = in.read(buf)) > 0) {
+                    total += n;
+                    if (total > 256 * 1024) {
+                        break; // 清单不会很大，超过上限视为异常
+                    }
+                    bos.write(buf, 0, n);
+                }
+            } finally {
+                in.close();
+            }
+            return new String(bos.toByteArray(), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            Log.w(TAG, "读取 update.json 失败: " + url + " : " + e.getMessage());
+            return null;
+        } finally {
+            if (conn != null) {
+                conn.disconnect();
+            }
+        }
+    }
+
+    /** 手动跟随 301/302/303/307/308 跳转（GitHub Release 下载会跳到 CDN）。 */
+    private static HttpURLConnection openFollowingRedirects(String url, int timeoutMs) throws IOException {
+        String current = url;
+        for (int i = 0; i < 5; i++) {
+            HttpURLConnection conn = (HttpURLConnection) new URL(current).openConnection();
+            conn.setConnectTimeout(timeoutMs);
+            conn.setReadTimeout(timeoutMs);
+            conn.setInstanceFollowRedirects(false);
+            conn.setRequestProperty("User-Agent", "ChijianQuizAndroid/" + VERSION);
+            int code = conn.getResponseCode();
+            if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                String loc = conn.getHeaderField("Location");
+                conn.disconnect();
+                if (loc == null || loc.isEmpty()) {
+                    throw new IOException("重定向缺少 Location");
+                }
+                if (loc.startsWith("/")) {
+                    URL base = new URL(current);
+                    current = base.getProtocol() + "://" + base.getHost() + loc;
+                } else {
+                    current = loc;
+                }
+                continue;
+            }
+            return conn;
+        }
+        throw new IOException("重定向次数过多");
+    }
+
+    private void showUpdateDialog(final UpdateInfo info) {
+        if (isFinishing()) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        if (info.notes != null && !info.notes.isEmpty()) {
+            sb.append(info.notes).append("\n\n");
+        }
+        sb.append("当前版本 v").append(VERSION).append(" → 新版本 v").append(info.versionName);
+        if (info.apkSize > 0) {
+            sb.append("\n安装包大小：")
+                    .append(String.format(Locale.ROOT, "%.2f MB", info.apkSize / 1048576.0));
+        }
+        sb.append("\n数据不受影响，覆盖安装后学习记录保留。");
+        new AlertDialog.Builder(this)
+                .setTitle("发现新版本 v" + info.versionName)
+                .setMessage(sb.toString())
+                .setPositiveButton("立即更新", (d, w) -> startUpdateDownload(info))
+                .setNegativeButton("稍后", null)
+                .show();
+    }
+
+    private void startUpdateDownload(final UpdateInfo info) {
+        if (!isNetworkAvailable()) {
+            showToast("当前无网络连接，无法下载更新");
+            return;
+        }
+        final AlertDialog progress = new AlertDialog.Builder(this)
+                .setTitle("正在下载 v" + info.versionName)
+                .setMessage("准备下载…")
+                .setCancelable(false)
+                .create();
+        progress.show();
+        new Thread(() -> {
+            File outFile = null;
+            String error = null;
+            try {
+                outFile = downloadApk(info, progress);
+            } catch (Exception e) {
+                error = e.getMessage() == null ? e.toString() : e.getMessage();
+                Log.w(TAG, "下载更新失败", e);
+            }
+            final File resultFile = outFile;
+            final String resultError = error;
+            runOnUiThread(() -> {
+                try {
+                    progress.dismiss();
+                } catch (Exception ignored) {
+                    // 已关闭则忽略
+                }
+                if (resultFile == null) {
+                    showToast("下载失败：" + resultError);
+                    return;
+                }
+                installApk(resultFile);
+            });
+        }, "chijian-update-download").start();
+    }
+
+    private void postDownloadProgress(final AlertDialog dialog, final long done, final long total) {
+        runOnUiThread(() -> {
+            if (dialog == null || !dialog.isShowing()) {
+                return;
+            }
+            int pct = total > 0 ? (int) (done * 100 / total) : 0;
+            dialog.setMessage("已下载 " + pct + "%（"
+                    + String.format(Locale.ROOT, "%.2f", done / 1048576.0) + " MB）");
+        });
+    }
+
+    /** 下载到 getExternalFilesDir(DOWNLOADS)/update/，校验大小与 SHA-256 后返回文件。 */
+    private File downloadApk(final UpdateInfo info, final AlertDialog progress) throws Exception {
+        File base = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (base == null) {
+            base = getFilesDir();
+        }
+        File dir = new File(base, UpdateProvider.DIR_NAME);
+        if (!dir.exists() && !dir.mkdirs()) {
+            throw new IOException("无法创建更新目录");
+        }
+        String name = "chijian-quiz-" + info.versionName + ".apk";
+        File tmp = new File(dir, name + ".part");
+        File out = new File(dir, name);
+        HttpURLConnection conn = openFollowingRedirects(info.apkUrl, 10000);
+        try {
+            int code = conn.getResponseCode();
+            if (code != 200) {
+                throw new IOException("HTTP " + code);
+            }
+            long total = info.apkSize > 0 ? info.apkSize : conn.getContentLength();
+            InputStream in = conn.getInputStream();
+            FileOutputStream fos = new FileOutputStream(tmp);
+            long done = 0;
+            long last = 0;
+            try {
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    fos.write(buf, 0, n);
+                    done += n;
+                    if (done - last >= 64 * 1024) {
+                        last = done;
+                        postDownloadProgress(progress, done, total);
+                    }
+                }
+                fos.flush();
+            } finally {
+                fos.close();
+                in.close();
+            }
+            if (info.apkSize > 0 && done != info.apkSize) {
+                throw new IOException("安装包大小不符");
+            }
+            if (info.sha256 != null && !info.sha256.isEmpty()) {
+                String digest = sha256Of(tmp);
+                if (!digest.equalsIgnoreCase(info.sha256)) {
+                    throw new IOException("SHA-256 校验失败");
+                }
+            }
+            if (out.exists()) {
+                out.delete();
+            }
+            if (!tmp.renameTo(out)) {
+                throw new IOException("无法写入安装包");
+            }
+            return out;
+        } finally {
+            conn.disconnect();
+            if (tmp.exists()) {
+                tmp.delete();
+            }
+        }
+    }
+
+    private static String sha256Of(File file) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        FileInputStream in = new FileInputStream(file);
+        try {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                md.update(buf, 0, n);
+            }
+        } finally {
+            in.close();
+        }
+        byte[] digest = md.digest();
+        StringBuilder sb = new StringBuilder();
+        for (byte b : digest) {
+            sb.append(String.format(Locale.ROOT, "%02x", b));
+        }
+        return sb.toString();
+    }
+
+    /** 拉起系统安装器。API 26+ 需先获得 “安装未知应用” 权限，没有则先引导去设置页。 */
+    private void installApk(final File file) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && !getPackageManager().canRequestPackageInstalls()) {
+            pendingInstallFile = file;
+            new AlertDialog.Builder(this)
+                    .setTitle("需要允许安装未知应用")
+                    .setMessage("请在接下来的设置页里允许「齿间刷题」安装未知应用，返回后会自动继续安装。")
+                    .setPositiveButton("去设置", (d, w) -> {
+                        try {
+                            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                    Uri.parse("package:" + getPackageName())));
+                        } catch (Exception e) {
+                            showToast("无法打开系统设置");
+                        }
+                    })
+                    .setNegativeButton("取消", (d, w) -> pendingInstallFile = null)
+                    .show();
+            return;
+        }
+        Uri uri = Uri.parse("content://" + UPDATE_AUTHORITY + "/" + file.getName());
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(uri, "application/vnd.android.package-archive");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            showToast("无法启动系统安装器");
+        }
+    }
+
+    /* ------------------------------------------------------------------ *
      * 返回键：WebView 可后退则后退，否则 2 秒内双击退出
      * ------------------------------------------------------------------ */
 
@@ -524,6 +899,17 @@ public class MainActivity extends Activity {
         super.onResume();
         if (webView != null) {
             webView.onResume();
+        }
+        // 从「安装未知应用」设置页返回后自动继续安装
+        if (pendingInstallFile != null) {
+            File f = pendingInstallFile;
+            if (!f.exists()) {
+                pendingInstallFile = null;
+            } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O
+                    || getPackageManager().canRequestPackageInstalls()) {
+                pendingInstallFile = null;
+                installApk(f);
+            }
         }
     }
 

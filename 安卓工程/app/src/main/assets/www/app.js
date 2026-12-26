@@ -7,7 +7,13 @@
 
   var Core = window.QuizCore;
   var STORAGE_KEY = 'cjq_state_v1';
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.1.0';
+  var APP_VERSION_CODE = 2;
+  // 应用内更新清单（与仓库根目录 update.json 对应）；主源失败时尝试备用 CDN
+  var UPDATE_JSON_URLS = [
+    'https://raw.githubusercontent.com/xjin1070/chijian-quiz/main/update.json',
+    'https://cdn.jsdelivr.net/gh/xjin1070/chijian-quiz@main/update.json'
+  ];
 
   var LEVEL_LABEL = { unmeasured: '未测', weak: '薄弱', fair: '一般', good: '熟练', mastered: '精通' };
   var TYPE_LABEL = { single: '单选', multiple: '多选', judge: '判断', fill: '填空' };
@@ -2136,6 +2142,58 @@
 
   /* ================= 我的 ================= */
 
+  /* ---------- 检查更新 ---------- */
+
+  function checkUpdateWeb() {
+    // 安卓端：交给原生（弹窗 + 下载 APK + 拉起系统安装器）
+    if (window.AndroidApp && typeof window.AndroidApp.checkUpdate === 'function') {
+      window.AndroidApp.checkUpdate();
+      return;
+    }
+    function show(title, html) {
+      openModal('<h2 class="modal-title">' + esc(title) + '</h2>' + html +
+        '<div class="modal-actions"><button class="btn primary" data-act="modal-close">知道了</button></div>');
+    }
+    var idx = 0;
+    function attempt() {
+      if (idx >= UPDATE_JSON_URLS.length) {
+        show('检查更新失败', '<p class="modal-text">无法连接更新服务（需要联网）。当前版本 v' + esc(APP_VERSION) + '，可到发布页手动下载新版。</p>');
+        return;
+      }
+      var url = UPDATE_JSON_URLS[idx++];
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (!settled) { settled = true; attempt(); }
+      }, 6000);
+      fetch(url, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (info) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (info && Number(info.versionCode) > APP_VERSION_CODE) {
+          var link = info.apkUrl ? '<a class="btn primary" href="' + esc(info.apkUrl) + '" target="_blank" rel="noopener">下载新版 APK</a> ' : '';
+          show('发现新版本 v' + (info.versionName || ''),
+            '<p class="modal-text">' + esc(info.notes || '') + '</p>' +
+            '<p class="modal-text">当前 v' + esc(APP_VERSION) + ' → 新版本 v' + esc(info.versionName || '') + '</p>' +
+            '<p class="modal-text">' + link +
+            '<a class="btn ghost" href="https://github.com/xjin1070/chijian-quiz/releases" target="_blank" rel="noopener">打开发布页</a></p>');
+        } else if (info && Number(info.versionCode) > 0) {
+          show('已是最新版本', '<p class="modal-text">当前版本 v' + esc(APP_VERSION) + ' 已是最新。</p>');
+        } else {
+          attempt();
+        }
+      }).catch(function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        attempt();
+      });
+    }
+    attempt();
+  }
+
   function renderMe() {
     var s = state.settings;
     var meta = bankMeta();
@@ -2184,6 +2242,10 @@
       '</div>' +
       '<div class="card about-card">' +
         '<div class="card-head"><h2>关于</h2><span class="muted">v' + esc(APP_VERSION) + '</span></div>' +
+        '<div class="set-row">' +
+          '<span class="set-info"><span class="set-title">软件版本</span><span class="set-desc">v' + esc(APP_VERSION) + (window.AndroidApp ? ' · 安卓端' : ' · 网页版') + ' · 检查 GitHub 上的新版本</span></span>' +
+          '<button class="btn ghost sm" data-act="check-update">检查更新</button>' +
+        '</div>' +
         '<div class="about-block"><h3>软件说明</h3><p>「齿间刷题」是口腔执业（助理）医师考试的知识点刷题工具：按知识点掌握度智能组卷、错题重练、模拟考试与掌握度测评，纯静态网页、本地离线运行，学习数据只保存在本机浏览器。</p></div>' +
         '<div class="about-block"><h3>掌握度算法</h3><p>掌握度 = 100 × (0.45 × 最近正确率 + 0.30 × 总正确率 + 0.15 × 知识点覆盖 + 0.10 × min(1, 连续答对 / 3))，四舍五入取整。最近正确率取最近 10 次作答的加权平均（越新权重越大）；知识点覆盖 = 答对过的不同题目数 / 该知识点题目总数。</p>' +
         '<p>等级：<span class="badge level-weak">薄弱</span> &lt;40，<span class="badge level-fair">一般</span> 40–59，<span class="badge level-good">熟练</span> 60–79，<span class="badge level-mastered">精通</span> ≥80（≥80 视为已掌握）；未作答为「未测」。</p></div>' +
@@ -2394,6 +2456,7 @@
         state.settings.fontSize = el.getAttribute('data-size') || 'md';
         save(); applyFont(); render();
         break;
+      case 'check-update': checkUpdateWeb(); break;
       default: break;
     }
   }

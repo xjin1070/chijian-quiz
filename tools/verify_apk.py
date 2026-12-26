@@ -5,7 +5,7 @@
 Usage:
     python tools\\verify_apk.py [apk_path]
 
-Default apk: 安卓工程\\交付\\齿间刷题-安卓-v1.0.0.apk
+Default apk: 安卓工程\\交付\\齿间刷题-安卓-v1.1.0.apk
 Exit codes: 0 all PASS, 1 some FAIL, 2 apk not found.
 """
 import hashlib
@@ -17,15 +17,15 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DEFAULT_APK = os.path.join(ROOT, "安卓工程", "交付", "齿间刷题-安卓-v1.0.0.apk")
+DEFAULT_APK = os.path.join(ROOT, "安卓工程", "交付", "齿间刷题-安卓-v1.1.0.apk")
 WEB_DIR = os.path.join(ROOT, "刷题软件")
 SDK = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "Android", "Sdk")
 WWW_FILES = ["index.html", "styles.css", "core.js", "app.js", "bank.js"]
 ALLOW_DIFF = {"app.js"}  # 安卓桥改了 exportState，允许不同
 
 EXPECT_PACKAGE = "com.chijian.quiz"
-EXPECT_VERSION_NAME = "1.0.0"
-EXPECT_VERSION_CODE = "1"
+EXPECT_VERSION_NAME = "1.1.0"
+EXPECT_VERSION_CODE = "2"
 EXPECT_MIN_SDK = "26"
 EXPECT_TARGET_SDK = "34"
 EXPECT_LABEL = "齿间刷题"
@@ -91,7 +91,11 @@ def main(argv):
 
             perms = re.findall(r"uses-permission: name='([^']+)'", text)
             print("uses-permission:", perms if perms else "(none)")
-            check("no INTERNET permission", "android.permission.INTERNET" not in perms)
+            check("INTERNET permission (应用内更新)", "android.permission.INTERNET" in perms)
+            check("REQUEST_INSTALL_PACKAGES permission", "android.permission.REQUEST_INSTALL_PACKAGES" in perms)
+            unexpected = [p for p in perms if p not in (
+                "android.permission.INTERNET", "android.permission.REQUEST_INSTALL_PACKAGES")]
+            check("no unexpected permissions", not unexpected, str(unexpected) if unexpected else "")
 
     # ---- zip contents ----
     z = zipfile.ZipFile(apk)

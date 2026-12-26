@@ -6,9 +6,16 @@
 
 ## 下载
 
-- **安卓 APK**：见 [Pre-release v1.0.0-pre.1](../../releases/tag/v1.0.0-pre.1) 附件 `chijian-quiz-android-v1.0.0-pre.1.apk`（0.76 MB，795,856 字节，SHA-256 `E81BD542931C3F061FB6FBEA21FABA9EA3CFB09DF3796F1F1C0A51B296455031`，Android 8.0+，minSdk 26 / targetSdk 34）。直接下载：<https://github.com/xjin1070/chijian-quiz/releases/download/v1.0.0-pre.1/chijian-quiz-android-v1.0.0-pre.1.apk>
+- **安卓 APK**：见 [Pre-release v1.1.0-pre.1](../../releases/tag/v1.1.0-pre.1) 附件 `chijian-quiz-android-v1.1.0-pre.1.apk`（0.65 MB，685,439 字节，SHA-256 `5F362D4EFC9B28946926106F129F8393DFF82DC0D64C1F349DB71C75875996A8`，Android 8.0+，minSdk 26 / targetSdk 34）。直接下载：<https://github.com/xjin1070/chijian-quiz/releases/download/v1.1.0-pre.1/chijian-quiz-android-v1.1.0-pre.1.apk>
 - **网页版**：拉取仓库后双击 `打开齿间刷题.cmd`（Windows）或 `刷题软件/index.html`（Chrome / Edge 均可，无需服务器、无需联网）。
 - 学习数据保存在浏览器 localStorage（或安卓 WebView 的 localStorage），换设备前请用「我的 → 导出学习数据」备份 JSON。
+
+## 应用内更新（1.1.0+）
+
+- 安卓端启动时会静默读取仓库根目录的 [`update.json`](update.json)（主源 `raw.githubusercontent.com`，失败回退 jsDelivr）：若 `versionCode` 大于当前版本，弹出「发现新版本」→「立即更新」→ 下载 APK 并校验大小与 SHA-256 → 拉起系统安装器（Android 8+ 首次会引导去「安装未知应用」设置页）；覆盖安装后学习数据保留。
+- 「我的 → 关于」有「检查更新」按钮，随时可手动检查（安卓端走原生弹窗；网页版比对同一份 `update.json`，给出下载链接）。
+- 发布新版本时：构建 APK → 发布 Release 并上传附件 → 把 `update.json` 的 `versionCode / versionName / apkUrl / apkSize / sha256 / notes` 改成新值提交即可，已装旧版的用户下次打开就会收到更新。
+- 说明：**1.0.0 及更早的旧版没有更新模块，无法被“推送”**，需要手动下载 1.1.0 覆盖安装一次（同包名同签名，数据不丢）；从 1.1.0 起才能收到应用内更新提示。`INTERNET` 权限仅用于更新检查与下载 APK，刷题功能本身仍然完全离线。
 
 ## 功能
 
