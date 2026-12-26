@@ -583,7 +583,9 @@ public class MainActivity extends Activity {
     private UpdateInfo fetchUpdateInfo() {
         String[] urls = new String[]{UPDATE_JSON_URL, UPDATE_JSON_URL_FALLBACK};
         for (String url : urls) {
-            String body = httpGetText(url);
+            // 加时间戳绕过 CDN 缓存（raw.githubusercontent 约 5 分钟、jsDelivr 更久），保证发版后尽快被检测到
+            String bust = url + "?ts=" + System.currentTimeMillis();
+            String body = httpGetText(bust);
             if (body == null) {
                 continue;
             }

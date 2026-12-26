@@ -2,8 +2,8 @@
   "versionCode": 3,
   "versionName": "1.2.0-test",
   "apkUrl": "https://github.com/xjin1070/chijian-quiz/releases/download/v1.1.0-pre.1/chijian-quiz-android-v1.1.0-pre.1.apk",
-  "apkSize": 686664,
-  "sha256": "2ef2e0b5315340a947753d778a8b683954f3535d911366b0dc441f944ed6d98f",
+  "apkSize": 706287,
+  "sha256": "285760fbb117cb9ce1a26dc412c7d827a6ce036958db40f98623f30d9fd35710",
   "notes": "（测试）应用内更新流程验证：发现新版本 → 下载 → 安装。",
   "publishedAt": "2026-12-27"
 }
