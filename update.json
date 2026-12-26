@@ -1,9 +1,98 @@
 {
-  "versionCode": 3,
-  "versionName": "1.1.1",
-  "apkUrl": "https://github.com/xjin1070/chijian-quiz/releases/download/v1.1.1-pre.1/chijian-quiz-android-v1.1.1-pre.1.apk",
-  "apkSize": 688191,
-  "sha256": "39a5ee43e9ede349693a0b6c13e811391fb88fc172f980bb21fa27e81a6cc0fa",
-  "notes": "发现新版本 v1.1.1：统一版本号（versionCode 3）并包含「上一题」回看与应用内更新。点「立即更新」下载安装，学习数据不受影响。",
-  "publishedAt": "2026-12-27"
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-27T00:08:00+08:00",
+  "versionCode": 4,
+  "versionName": "1.2.0",
+  "apkUrl": "https://github.com/xjin1070/chijian-quiz/releases/download/v1.2.0-pre.1/chijian-quiz-android-v1.2.0-pre.1.apk",
+  "apkSize": 1098800,
+  "sha256": "47a80f6886d3f635fb7263f411e5fb6e9d8dce6cc1781b700e97a84119eb3b47",
+  "notes": "发现新版本 v1.2.0：新版本首次打开会显示自旧版以来的全部更新说明；更新清单升级 v1.2。点「立即更新」下载安装，学习数据不受影响。",
+  "publishedAt": "2026-12-27",
+  "versions": [
+    {
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "publishedAt": "2026-12-25",
+      "released": true,
+      "title": "首个版本",
+      "summary": "672 题口腔医考题库，练习 / 考试 / 错题 / 掌握度测评。",
+      "changes": [
+        "672 题题库：11 学科、210 个知识点",
+        "练习、考试、错题重练与掌握度测评",
+        "学习数据本地 localStorage 保存，可导出导入"
+      ],
+      "assets": {
+        "android": {
+          "url": "https://github.com/xjin1070/chijian-quiz/releases/download/v1.0.0-pre.1/chijian-quiz-android-v1.0.0-pre.1.apk",
+          "size": 795856,
+          "sha256": "e81bd542931c3f061fb6fbea21faba9ea3cfb09df3796f1f1c0a51b296455031",
+          "packageType": "apk"
+        }
+      }
+    },
+    {
+      "versionCode": 2,
+      "versionName": "1.1.0",
+      "publishedAt": "2026-12-26",
+      "released": true,
+      "title": "应用内更新",
+      "summary": "安卓端内置检查更新，下载 APK 后拉起系统安装器。",
+      "changes": [
+        "启动时读取 update.json，有新版弹「发现新版本」",
+        "「我的 → 关于」新增「检查更新」按钮",
+        "下载后校验大小与 SHA-256，再拉起系统安装器"
+      ],
+      "assets": {
+        "android": {
+          "url": "https://github.com/xjin1070/chijian-quiz/releases/download/v1.1.0-pre.1/chijian-quiz-android-v1.1.0-pre.1.apk",
+          "size": 706287,
+          "sha256": "285760fbb117cb9ce1a26dc412c7d827a6ce036958db40f98623f30d9fd35710",
+          "packageType": "apk"
+        }
+      }
+    },
+    {
+      "versionCode": 3,
+      "versionName": "1.1.1",
+      "publishedAt": "2026-12-27",
+      "released": true,
+      "title": "版本号统一",
+      "summary": "统一各处版本号；「上一题」回看。",
+      "changes": [
+        "统一 versionCode 3 / versionName 1.1.1",
+        "练习与测评新增「上一题」回看（保留判题反馈、不重复计分）"
+      ],
+      "assets": {
+        "android": {
+          "url": "https://github.com/xjin1070/chijian-quiz/releases/download/v1.1.1-pre.1/chijian-quiz-android-v1.1.1-pre.1.apk",
+          "size": 688191,
+          "sha256": "39a5ee43e9ede349693a0b6c13e811391fb88fc172f980bb21fa27e81a6cc0fa",
+          "packageType": "apk"
+        }
+      }
+    },
+    {
+      "versionCode": 4,
+      "versionName": "1.2.0",
+      "publishedAt": "2026-12-27",
+      "released": true,
+      "title": "跨版本更新说明",
+      "summary": "新版本首次打开显示自设备已装版本以来的全部更新（只展示一次）。",
+      "changes": [
+        "新版本第一次启动弹出「已更新到 v1.2.0」更新说明",
+        "逐版列出从设备原版本到当前版本之间的全部更新内容，隔几个版本就列几版",
+        "更新说明只展示一次；水位只升不降；无网络时不弹更新错误，联网后补展示",
+        "更新清单升级 v1.2：versions 版本历史 + 每版更新点，保留扁平字段兼容 1.1.x",
+        "下载校验大小与 SHA-256；降级 / 无更新包 / 清单不可用各有对应文案"
+      ],
+      "assets": {
+        "android": {
+          "url": "https://github.com/xjin1070/chijian-quiz/releases/download/v1.2.0-pre.1/chijian-quiz-android-v1.2.0-pre.1.apk",
+          "size": 1098800,
+          "sha256": "47a80f6886d3f635fb7263f411e5fb6e9d8dce6cc1781b700e97a84119eb3b47",
+          "packageType": "apk"
+        }
+      }
+    }
+  ]
 }

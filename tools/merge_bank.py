@@ -101,7 +101,7 @@ def main(argv):
     bank = {
         "meta": {
             "name": "齿间刷题 · 口腔医考知识点掌握系统",
-            "version": "1.1.1",
+            "version": "1.2.0",
             "generatedAt": stats["generatedAt"],
             "totalQuestions": len(all_q),
             "subjects": [{"name": s, "questions": per_subject[s], "knowledgePoints": len(kp_set[s])} for s in subjects],

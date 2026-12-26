@@ -2,13 +2,20 @@
 
 面向口腔执业（助理）医师考试的**离线刷题工具**：672 道题、11 个学科、210 个知识点，核心是**知识点掌握度评估**——每道题挂在知识点上，按作答记录算出 0–100 的掌握度并分五级，支持「掌握度测评」按知识点智能组卷出报告。
 
-支持两种形态：**网页版**（零外部依赖，双击 `刷题软件/index.html` 即用）与**安卓 APK**（原生 WebView 壳，完全离线、无网络权限）。
+支持两种形态：**网页版**（零外部依赖，双击 `刷题软件/index.html` 即用）与**安卓 APK**（原生 WebView 壳；只有更新检查/下载用网络，刷题离线可用）。
 
 ## 下载
 
-- **安卓 APK**：见 [Pre-release v1.1.1-pre.1](../../releases/tag/v1.1.1-pre.1) 附件 `chijian-quiz-android-v1.1.1-pre.1.apk`（0.66 MB，688,191 字节，SHA-256 `39A5EE43E9EDE349693A0B6C13E811391FB88FC172F980BB21FA27E81A6CC0FA`，Android 8.0+，minSdk 26 / targetSdk 34）。直接下载：<https://github.com/xjin1070/chijian-quiz/releases/download/v1.1.1-pre.1/chijian-quiz-android-v1.1.1-pre.1.apk>
+- **安卓 APK**：见 [Pre-release v1.2.0-pre.1](../../releases/tag/v1.2.0-pre.1) 附件 `chijian-quiz-android-v1.2.0-pre.1.apk`（1.05 MB，1,098,800 字节，SHA-256 `47A80F6886D3F635FB7263F411E5FB6E9D8DCE6CC1781B700E97A84119EB3B47`，Android 8.0+，minSdk 26 / targetSdk 34）。直接下载：<https://github.com/xjin1070/chijian-quiz/releases/download/v1.2.0-pre.1/chijian-quiz-android-v1.2.0-pre.1.apk>
 - **网页版**：拉取仓库后双击 `打开齿间刷题.cmd`（Windows）或 `刷题软件/index.html`（Chrome / Edge 均可，无需服务器、无需联网）。
 - 学习数据保存在浏览器 localStorage（或安卓 WebView 的 localStorage），换设备前请用「我的 → 导出学习数据」备份 JSON。
+
+## 跨版本更新说明（1.2.0+）
+
+- 新版本**第一次启动**会弹出「已更新到 vX」更新说明：按 `update.json` 的 `versions[]` 版本历史，列出**自设备原来已装版本到当前版本之间**的全部更新（中间隔了几个版本就逐版列出几节，按版本号升序），点「知道了」后不再展示（本地水位 `shown_whatsnew_version_code` 只升不降，只展示一次）。
+- 安卓端本地状态在 `SharedPreferences("cjq_update_state")`：`shown_whatsnew_version_code` / `last_boot_version_code` / `pending_from_version_code` + `last_good` 清单缓存（24 h）；学习数据 `cjq_state_v1` 不受影响。
+- 更新清单 `update.json` 为 **v1.2**：`schemaVersion: 2` + `versions[]`（每版 `title / summary / changes / assets.android[.windows]`）；顶层扁平字段保留并始终指向最新安卓版，1.1.x 老客户端照常收到更新提示。跨平台按 `assets` 隔离（没有该平台资产的版本不参与该平台的更新提示与说明）。
+- 降级（线上版本低于已装）、无更新包、清单不可用、无网络各有对应文案：启动静默，仅手动「检查更新」给出提示。规格见 [`docs/更新推送规格_v1.2.md`](docs/更新推送规格_v1.2.md)。
 
 ## 应用内更新（1.1.0+）
 

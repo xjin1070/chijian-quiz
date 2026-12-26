@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 仅调试构建：允许明文 HTTP，供验收时把更新清单指向模拟器宿主机的本地模拟文件（http://10.0.2.2:8765/...） -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:usesCleartextTraffic="true" />
+</manifest>

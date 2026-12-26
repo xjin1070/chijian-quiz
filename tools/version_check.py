@@ -106,6 +106,48 @@ def main(argv):
                 print("SKIP  aapt2 未找到，跳过 APK badging")
         else:
             check("APK 存在: " + apk_name, False, apk)
+
+        # --- v1.2 清单（versions[]）门禁，见 docs/更新推送规格_v1.2.md §3.6 ---
+        versions = upd.get("versions")
+        if isinstance(versions, list) and versions:
+            check("清单 schemaVersion >= 2",
+                  isinstance(upd.get("schemaVersion"), int) and not isinstance(upd.get("schemaVersion"), bool) and upd["schemaVersion"] >= 2,
+                  str(upd.get("schemaVersion")))
+            pub = [v for v in versions if isinstance(v, dict) and v.get("released") is not False]
+            codes = [v.get("versionCode") for v in pub]
+            ok_int = all(isinstance(c, int) and not isinstance(c, bool) and c > 0 for c in codes)
+            check("versions[] versionCode 正整数且不重复", ok_int and len(set(codes)) == len(codes), str(codes))
+            check("versions[] 按 versionCode 升序", ok_int and codes == sorted(codes), str(codes))
+            HEX = re.compile(r"^[0-9a-f]{64}$")
+
+            def asset_ok(a):
+                return (isinstance(a, dict) and isinstance(a.get("url"), str) and a["url"].startswith("https://")
+                        and isinstance(a.get("size"), int) and not isinstance(a.get("size"), bool) and a["size"] > 0
+                        and isinstance(a.get("sha256"), str) and bool(HEX.match(a["sha256"].lower())))
+
+            for v in pub:
+                vc = v.get("versionCode")
+                check("versions[%s] versionName/changes" % vc,
+                      bool(v.get("versionName")) and isinstance(v.get("changes"), list) and len(v.get("changes")) >= 1)
+                assets = v.get("assets") if isinstance(v.get("assets"), dict) else {}
+                bad = [k for k, a in assets.items() if not asset_ok(a)]
+                check("versions[%s] 资产合法且至少一个平台" % vc, bool(assets) and not bad and len(assets) >= 1,
+                      ("bad=" + str(bad)) if bad else ",".join(sorted(assets.keys())))
+            and_rows = [v for v in pub if isinstance(v.get("assets"), dict) and asset_ok(v["assets"].get("android"))]
+            if and_rows:
+                latest = max(and_rows, key=lambda v: v.get("versionCode", 0))
+                la = latest["assets"]["android"]
+                check("顶层 versionCode/versionName == 最新安卓条目",
+                      upd.get("versionCode") == latest.get("versionCode") and upd.get("versionName") == latest.get("versionName"),
+                      "%s/%s" % (upd.get("versionCode"), upd.get("versionName")))
+                check("顶层 apkUrl/apkSize/sha256 == 最新安卓条目 assets.android",
+                      upd.get("apkUrl") == la.get("url") and upd.get("apkSize") == la.get("size")
+                      and (upd.get("sha256") or "").lower() == (la.get("sha256") or "").lower())
+            else:
+                check("存在带安卓资产的已发布条目", False)
+            check("顶层 notes 非空", isinstance(upd.get("notes"), str) and len(upd.get("notes").strip()) > 0)
+        else:
+            print("SKIP  update.json 尚无 versions[]（v1.2 清单未发布，按 v1.1 扁平清单校验）")
     else:
         print("SKIP  未找到发布仓库 update.json（本地发布副本可选）")
 
