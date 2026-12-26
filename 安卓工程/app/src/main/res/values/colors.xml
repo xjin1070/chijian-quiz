@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌青绿 -->
+    <color name="brand">#0F766E</color>
+    <!-- 页面底色（与 styles.css 的 bg 变量一致，避免启动白闪） -->
+    <color name="page_bg">#F4F7F9</color>
+    <!-- 自适应图标背景 -->
+    <color name="ic_launcher_background">#0F766E</color>
+</resources>

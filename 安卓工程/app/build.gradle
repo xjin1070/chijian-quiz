@@ -1,0 +1,45 @@
+// 齿间刷题 安卓端 · app 模块（纯 Java WebView 壳，零第三方依赖）
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'com.chijian.quiz'
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = 'com.chijian.quiz'
+        minSdk = 26
+        targetSdk = 34
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled = false
+        }
+        release {
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    buildFeatures {
+        buildConfig = false
+    }
+
+    // 资源全部走 assets/www，不压缩资源路径表（保持资源名可读，便于 aapt2 dump 验收）
+    androidResources {
+        noCompress += ['html', 'css', 'js', 'json']
+    }
+}
+
+dependencies {
+    // 有意为空：不引入任何 androidx / 第三方库，离线可构建
+}

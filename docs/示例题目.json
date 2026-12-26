@@ -1,0 +1,108 @@
+{
+  "subject": "口腔解剖生理学",
+  "questions": [
+    {
+      "id": "kqjp-0001",
+      "type": "single",
+      "stem": "最早萌出的乳牙是？",
+      "options": ["下颌乳中切牙", "上颌乳中切牙", "下颌第一乳磨牙", "上颌第二乳磨牙"],
+      "answer": "A",
+      "explanation": "乳牙萌出时下颌早于上颌，最早萌出的乳牙为下颌乳中切牙；最晚萌出的乳牙为上颌第二乳磨牙。",
+      "subject": "口腔解剖生理学",
+      "chapter": "牙的萌出",
+      "knowledgePoint": "乳牙萌出顺序",
+      "difficulty": 1,
+      "source": "口腔执业（助理）口腔解剖生理学必看37页.pdf"
+    },
+    {
+      "id": "kqjp-0002",
+      "type": "single",
+      "stem": "乳牙的萌出顺序是？",
+      "options": ["Ⅰ→Ⅱ→Ⅳ→Ⅲ→Ⅴ", "Ⅰ→Ⅱ→Ⅲ→Ⅳ→Ⅴ", "Ⅰ→Ⅲ→Ⅱ→Ⅳ→Ⅴ", "Ⅰ→Ⅱ→Ⅳ→Ⅴ→Ⅲ"],
+      "answer": "A",
+      "explanation": "乳牙萌出顺序为Ⅰ→Ⅱ→Ⅳ→Ⅲ→Ⅴ（即 1-2-4-3-5），与恒牙萌出顺序不同。",
+      "subject": "口腔解剖生理学",
+      "chapter": "牙的萌出",
+      "knowledgePoint": "乳牙萌出顺序",
+      "difficulty": 2,
+      "source": "口腔执业（助理）口腔解剖生理学必看37页.pdf"
+    },
+    {
+      "id": "kqjp-0003",
+      "type": "single",
+      "stem": "最早萌出的恒牙是？",
+      "options": ["下颌第一磨牙", "上颌第一磨牙", "下颌中切牙", "上颌中切牙"],
+      "answer": "A",
+      "explanation": "恒牙中最早萌出的是下颌第一磨牙（六龄牙），约在 6 岁左右萌出。",
+      "subject": "口腔解剖生理学",
+      "chapter": "牙的萌出",
+      "knowledgePoint": "恒牙萌出顺序",
+      "difficulty": 1,
+      "source": "口腔执业（助理）口腔解剖生理学必看37页.pdf"
+    },
+    {
+      "id": "kqjp-0004",
+      "type": "single",
+      "stem": "最晚萌出的恒牙通常是？",
+      "options": ["上颌第三磨牙", "下颌第三磨牙", "上颌第二磨牙", "下颌第二磨牙"],
+      "answer": "A",
+      "explanation": "最晚萌出的恒牙为上颌第三磨牙；若第三磨牙牙胚先天缺失，则最晚萌出的恒牙为上颌第二磨牙。",
+      "subject": "口腔解剖生理学",
+      "chapter": "牙的萌出",
+      "knowledgePoint": "恒牙萌出顺序",
+      "difficulty": 2,
+      "source": "口腔执业（助理）口腔解剖生理学必看37页.pdf"
+    },
+    {
+      "id": "kqjp-0005",
+      "type": "single",
+      "stem": "牙体组织中硬度最高的是？",
+      "options": ["牙釉质", "牙本质", "牙骨质", "牙髓"],
+      "answer": "A",
+      "explanation": "牙釉质是牙体组织中最硬的部分，恒切牙切缘最厚约 2mm，恒磨牙牙尖最厚约 2.5mm。",
+      "subject": "口腔解剖生理学",
+      "chapter": "牙体解剖",
+      "knowledgePoint": "牙体组织构成",
+      "difficulty": 1,
+      "source": "口腔执业（助理）口腔解剖生理学必看37页.pdf"
+    },
+    {
+      "id": "kqjp-0006",
+      "type": "single",
+      "stem": "恒切牙切缘处牙釉质最厚约为？",
+      "options": ["1mm", "2mm", "2.5mm", "3mm"],
+      "answer": "B",
+      "explanation": "恒切牙切缘牙釉质最厚约 2mm，恒磨牙牙尖最厚约 2.5mm，乳牙约 0.5–1.0mm。",
+      "subject": "口腔解剖生理学",
+      "chapter": "牙体解剖",
+      "knowledgePoint": "牙体组织构成",
+      "difficulty": 2,
+      "source": "口腔执业（助理）口腔解剖生理学必看37页.pdf"
+    },
+    {
+      "id": "kqjp-0007",
+      "type": "single",
+      "stem": "从外部观察，牙体由哪三部分组成？",
+      "options": ["牙冠、牙根、牙颈", "牙釉质、牙本质、牙髓", "牙冠、牙髓、牙根", "牙釉质、牙骨质、牙本质"],
+      "answer": "A",
+      "explanation": "从外部观察牙体分为牙冠、牙根和牙颈；牙釉质、牙本质、牙骨质、牙髓是从纵剖面观察的牙体组织。",
+      "subject": "口腔解剖生理学",
+      "chapter": "牙体解剖",
+      "knowledgePoint": "牙体外形组成",
+      "difficulty": 1,
+      "source": "口腔执业（助理）口腔解剖生理学必看37页.pdf"
+    },
+    {
+      "id": "kqjp-0008",
+      "type": "judge",
+      "stem": "尖牙的主要功能是穿刺和撕裂食物，牙根为单根。",
+      "answer": "对",
+      "explanation": "尖牙共 4 颗，牙冠较厚，功能为穿刺、撕裂食物，牙根为单根。",
+      "subject": "口腔解剖生理学",
+      "chapter": "牙的分类",
+      "knowledgePoint": "牙的分类与功能",
+      "difficulty": 1,
+      "source": "口腔执业（助理）口腔解剖生理学必看37页.pdf"
+    }
+  ]
+}

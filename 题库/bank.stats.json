@@ -1,0 +1,61 @@
+{
+ "generatedAt": "2026-12-25 22:30:23",
+ "totalQuestions": 672,
+ "subjects": [
+  {
+   "subject": "牙体牙髓病学",
+   "questions": 65,
+   "knowledgePoints": 24
+  },
+  {
+   "subject": "牙周病学",
+   "questions": 72,
+   "knowledgePoints": 23
+  },
+  {
+   "subject": "口腔黏膜病学",
+   "questions": 56,
+   "knowledgePoints": 22
+  },
+  {
+   "subject": "儿童口腔医学",
+   "questions": 33,
+   "knowledgePoints": 11
+  },
+  {
+   "subject": "口腔颌面外科学",
+   "questions": 107,
+   "knowledgePoints": 22
+  },
+  {
+   "subject": "口腔修复学",
+   "questions": 68,
+   "knowledgePoints": 20
+  },
+  {
+   "subject": "口腔正畸学",
+   "questions": 83,
+   "knowledgePoints": 24
+  },
+  {
+   "subject": "口腔种植学",
+   "questions": 36,
+   "knowledgePoints": 12
+  },
+  {
+   "subject": "口腔解剖生理学",
+   "questions": 65,
+   "knowledgePoints": 24
+  },
+  {
+   "subject": "口腔组织病理学",
+   "questions": 46,
+   "knowledgePoints": 15
+  },
+  {
+   "subject": "口腔预防医学",
+   "questions": 41,
+   "knowledgePoints": 13
+  }
+ ]
+}

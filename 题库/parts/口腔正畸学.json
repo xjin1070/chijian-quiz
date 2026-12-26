@@ -1,0 +1,1389 @@
+{
+  "subject": "口腔正畸学",
+  "questions": [
+    {
+      "id": "kqzj-0001",
+      "type": "single",
+      "stem": "颅面部生长发育的第一快速期出现在哪个阶段？",
+      "options": [
+        "3周~7个月",
+        "4~7岁",
+        "11~13岁",
+        "16~19岁"
+      ],
+      "answer": "A",
+      "explanation": "第一快速期为3周~7个月，与乳牙萌出有关；4~7岁为第二快速期（第一恒磨牙萌出），11~13岁为第三快速期，16~19岁为第四快速期。",
+      "chapter": "颅面生长发育",
+      "knowledgePoint": "颅面生长发育",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0002",
+      "type": "single",
+      "stem": "胎儿初生时颅部与面部的体积比例约为？",
+      "options": [
+        "2∶1",
+        "7∶1",
+        "3∶1",
+        "5∶1"
+      ],
+      "answer": "B",
+      "explanation": "初生时颅部远大于面部，体积比约7∶1；随颌骨生长与牙齿萌出，成年时约为2∶1。",
+      "chapter": "颅面生长发育",
+      "knowledgePoint": "颅面生长发育",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0003",
+      "type": "judge",
+      "stem": "上颌骨的主要生长方向是向下、向前、向外。",
+      "answer": "对",
+      "explanation": "上颌骨与颅骨相连，生长方向主要向下、向前、向外，生长方式为骨表面增生和骨缝的间质增生。",
+      "chapter": "颅面生长发育",
+      "knowledgePoint": "颅面生长发育",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0004",
+      "type": "multiple",
+      "stem": "关于颅面骨骼生长发育方式的表述，正确的有？",
+      "options": [
+        "软骨的间质增生和表面增生",
+        "骨缝的间质增生",
+        "骨表面增生（外侧成骨、内侧吸收）",
+        "仅靠牙齿萌出推动颌骨生长"
+      ],
+      "answer": "ABC",
+      "explanation": "颅面骨骼发育方式有三种：软骨的间质及表面增生、骨缝的间质增生、骨的表面增生（外侧沉积新骨、内侧吸收），牙萌出并非骨生长的基本方式。",
+      "chapter": "颅面生长发育",
+      "knowledgePoint": "颅面生长发育",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0005",
+      "type": "single",
+      "stem": "乳牙列的灵长间隙位于何处？",
+      "options": [
+        "上颌两中切牙之间",
+        "上下颌第一乳磨牙之间",
+        "上颌乳尖牙近中与下颌乳尖牙远中",
+        "上下颌第二乳磨牙远中面"
+      ],
+      "answer": "C",
+      "explanation": "灵长间隙指上乳尖牙近中与下乳尖牙远中的间隙，为灵长类特征；上下第二乳磨牙远中面的关系是终末平面，不是灵长间隙。",
+      "chapter": "牙列与𬌗的发育",
+      "knowledgePoint": "牙列与𬌗的发育",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0006",
+      "type": "judge",
+      "stem": "乳牙列终末平面为远中型时，上颌第一恒磨牙建𬌗时易形成远中关系。",
+      "answer": "对",
+      "explanation": "远中型指下颌第二乳磨牙远中面位于上颌第二乳磨牙远中，易造成上颌第一恒磨牙建𬌗时呈远中关系；垂直型和近中型较多，有利于建立中性关系。",
+      "chapter": "牙列与𬌗的发育",
+      "knowledgePoint": "牙列与𬌗的发育",
+      "difficulty": 2,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0007",
+      "type": "fill",
+      "stem": "替牙间隙上颌单侧约为 ___ mm，下颌单侧约为1.7~2mm。",
+      "answer": "0.9~1|0.9-1|0.9～1|0.9",
+      "explanation": "替牙间隙是乳尖牙及第一、二乳磨牙牙冠宽度总和与恒尖牙、第一二前磨牙牙冠宽度总和的差值，上颌单侧约0.9~1mm，下颌单侧约1.7~2mm。",
+      "chapter": "牙列与𬌗的发育",
+      "knowledgePoint": "牙列与𬌗的发育",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0008",
+      "type": "single",
+      "stem": "替牙期一般指儿童哪个年龄阶段？",
+      "options": [
+        "3~6岁",
+        "8~14岁",
+        "12~18岁",
+        "6~12岁"
+      ],
+      "answer": "D",
+      "explanation": "乳牙𬌗期约7~8个月至2~3岁，替牙期为6~12岁，恒牙𬌗期自12岁第二恒磨牙萌出开始。",
+      "chapter": "牙列与𬌗的发育",
+      "knowledgePoint": "牙列与𬌗的发育",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0009",
+      "type": "single",
+      "stem": "替牙期上颌两中切牙萌出早期出现间隙，最主要的原因是？",
+      "options": [
+        "恒侧切牙牙胚挤压中切牙牙根",
+        "上唇系带附丽过低",
+        "多生牙埋伏",
+        "乳中切牙滞留"
+      ],
+      "answer": "A",
+      "explanation": "暂时性中切牙间隙由恒侧切牙牙胚挤压恒中切牙牙根所致，待侧切牙萌全后可逐渐消失；唇系带过低、多生牙属病理性间隙原因，不属暂时性错𬌗。",
+      "chapter": "替牙期暂时性错𬌗",
+      "knowledgePoint": "替牙期暂时性错𬌗",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0010",
+      "type": "single",
+      "stem": "上颌侧切牙初萌时牙冠向远中倾斜，通常是因为？",
+      "options": [
+        "中切牙牙根压迫",
+        "尖牙胚位置较高压迫侧切牙牙根",
+        "唇系带附着过低",
+        "第一乳磨牙早失"
+      ],
+      "answer": "B",
+      "explanation": "上颌尖牙胚位置较高，萌出时压迫侧切牙牙根，使侧切牙初萌时向远中倾斜，待尖牙萌出及牙槽骨发育后可自行恢复。",
+      "chapter": "替牙期暂时性错𬌗",
+      "knowledgePoint": "替牙期暂时性错𬌗",
+      "difficulty": 2,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0011",
+      "type": "multiple",
+      "stem": "下列属于替牙期暂时性错𬌗的有？",
+      "options": [
+        "上颌中切牙萌出早期出现间隙",
+        "上颌侧切牙初萌时牙冠向远中倾斜",
+        "恒切牙萌出时轻度拥挤",
+        "上下第一恒磨牙建𬌗初期呈尖对尖关系",
+        "上颌中切牙唇倾伴开唇露齿"
+      ],
+      "answer": "ABCD",
+      "explanation": "替牙期暂时性错𬌗包括中切牙间隙、侧切牙远中倾斜、轻度拥挤、第一恒磨牙尖对尖及暂时性深覆𬌗；唇倾伴开唇露齿属不良习惯所致错𬌗，不属暂时性现象。",
+      "chapter": "替牙期暂时性错𬌗",
+      "knowledgePoint": "替牙期暂时性错𬌗",
+      "difficulty": 2,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0012",
+      "type": "single",
+      "stem": "Lauweryns 总结错𬌗畸形的牙、𬌗、面特征中，约有多少与遗传因素有关？",
+      "options": [
+        "20%",
+        "60%",
+        "40%",
+        "80%"
+      ],
+      "answer": "C",
+      "explanation": "Lauweryns 总结约40%的牙、𬌗、面特征与遗传有关，其余由环境因素（先天及后天因素）共同作用。",
+      "chapter": "错𬌗畸形的病因",
+      "knowledgePoint": "错𬌗畸形的病因",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0013",
+      "type": "single",
+      "stem": "先天缺失牙好发顺序中，缺失最常见的是？",
+      "options": [
+        "下颌切牙",
+        "上颌侧切牙",
+        "上颌第二前磨牙",
+        "上下第三磨牙"
+      ],
+      "answer": "D",
+      "explanation": "先天缺失牙好发顺序为上下第三磨牙、下颌切牙、上颌第二前磨牙、下颌第二前磨牙、上颌侧切牙，以第三磨牙最常见。",
+      "chapter": "错𬌗畸形的病因",
+      "knowledgePoint": "错𬌗畸形的病因",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0014",
+      "type": "judge",
+      "stem": "上颌第一恒磨牙先于下颌第一恒磨牙萌出时，易形成远中错𬌗。",
+      "answer": "对",
+      "explanation": "上颌第一恒磨牙先于下颌第一恒磨牙萌出时，上颌磨牙失去下颌磨牙的正常对位引导，易形成远中错𬌗关系。",
+      "chapter": "错𬌗畸形的病因",
+      "knowledgePoint": "错𬌗畸形的病因",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0015",
+      "type": "multiple",
+      "stem": "下列营养缺乏与错𬌗畸形表现的对应关系，正确的有？",
+      "options": [
+        "维生素A缺乏：牙体牙周组织发育障碍、牙齿萌出迟缓",
+        "维生素B2缺乏：与腭裂发病有关",
+        "维生素C缺乏：牙龈水肿充血出血、牙体组织发育不良",
+        "维生素D缺乏：上牙弓狭窄、腭盖高拱、上前牙拥挤前突",
+        "维生素D缺乏：以牙龈水肿出血为主"
+      ],
+      "answer": "ABCD",
+      "explanation": "维A缺乏致牙体牙周发育障碍与萌出迟缓；单纯维B2缺乏与腭裂有关；维C缺乏致牙龈水肿出血；维D缺乏致上牙弓狭窄、腭盖高拱、上前牙拥挤前突。牙龈水肿出血属维C缺乏而非维D。",
+      "chapter": "错𬌗畸形的病因",
+      "knowledgePoint": "错𬌗畸形的病因",
+      "difficulty": 3,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0016",
+      "type": "single",
+      "stem": "儿童吮拇指习惯常伴发的错𬌗表现是？",
+      "options": [
+        "单侧后牙反𬌗",
+        "前牙反𬌗",
+        "下颌前突",
+        "后牙锁𬌗"
+      ],
+      "answer": "A",
+      "explanation": "吮拇指可致前牙圆形开𬌗、上牙弓狭窄、上前牙前突、开唇露齿，并常伴单侧后牙反𬌗；前牙反𬌗与下颌前突多见于咬上唇、伸舌等习惯。",
+      "chapter": "口腔不良习惯",
+      "knowledgePoint": "口腔不良习惯",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0017",
+      "type": "judge",
+      "stem": "咬下唇习惯可引起上前牙唇倾前突、下颌后缩及前牙深覆盖。",
+      "answer": "对",
+      "explanation": "咬下唇时下唇位于上前牙舌侧、下前牙唇侧，使上前牙唇倾前突、下前牙舌倾、下颌后缩，形成深覆盖；咬上唇则相反，易致前牙反𬌗。",
+      "chapter": "口腔不良习惯",
+      "knowledgePoint": "口腔不良习惯",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0018",
+      "type": "multiple",
+      "stem": "口呼吸引起错𬌗畸形的机制包括？",
+      "options": [
+        "下颌下垂、面颊部肌张力增加",
+        "舌体被牵引向下，上颌牙弓内侧失去舌肌支持",
+        "牙弓外侧受颊肌异常压迫",
+        "气流经口腔使腭顶正常下降受阻",
+        "翼外肌过强将下颌向前牵引"
+      ],
+      "answer": "ABCD",
+      "explanation": "口呼吸时下颌下垂、颊肌张力增加，舌体下降使上牙弓内侧失去支持，外侧受颊肌压迫，腭顶下降受阻，表现为牙弓狭窄、腭盖高拱、上颌前突、下颌后缩；翼外肌过强属功能因素，不是口呼吸机制。",
+      "chapter": "口腔不良习惯",
+      "knowledgePoint": "口腔不良习惯",
+      "difficulty": 3,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0019",
+      "type": "single",
+      "stem": "偏侧咀嚼习惯最常导致的颜面表现是？",
+      "options": [
+        "前牙开𬌗",
+        "颜面左右两侧发育不对称",
+        "双颌前突",
+        "腭盖高拱"
+      ],
+      "answer": "B",
+      "explanation": "偏侧咀嚼使废用侧自洁作用差、牙石堆积，使用侧发育过度，导致颜面左右不对称、下颌中线偏向咀嚼侧；前牙开𬌗多与吐舌、咬物有关。",
+      "chapter": "口腔不良习惯",
+      "knowledgePoint": "口腔不良习惯",
+      "difficulty": 1,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0020",
+      "type": "single",
+      "stem": "Angle 错𬌗分类法以哪颗牙作为分类基准？",
+      "options": [
+        "下颌第一恒磨牙",
+        "上颌尖牙",
+        "上颌第一恒磨牙",
+        "下颌第二乳磨牙"
+      ],
+      "answer": "C",
+      "explanation": "Angle 分类以上颌第一恒磨牙为基准，按上下第一恒磨牙的近远中关系分为中性、远中、近中三类。",
+      "chapter": "安氏错𬌗分类",
+      "knowledgePoint": "安氏错𬌗分类",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0021",
+      "type": "single",
+      "stem": "安氏II类2分类的典型表现是？",
+      "options": [
+        "上颌前牙唇向倾斜",
+        "前牙反𬌗",
+        "双颌前突",
+        "上颌前牙舌向倾斜"
+      ],
+      "answer": "D",
+      "explanation": "II类2分类为磨牙远中关系伴上颌前牙舌向倾斜，常表现为内倾性深覆𬌗；上颌前牙唇倾是II类1分类的表现。",
+      "chapter": "安氏错𬌗分类",
+      "knowledgePoint": "安氏错𬌗分类",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0022",
+      "type": "single",
+      "stem": "安氏II类1分类亚类是指？",
+      "options": [
+        "一侧磨牙远中、另一侧中性，上颌前牙唇倾",
+        "双侧磨牙均为远中，上颌前牙唇倾",
+        "一侧磨牙近中、另一侧中性",
+        "双侧磨牙中性，前牙反𬌗"
+      ],
+      "answer": "A",
+      "explanation": "亚类指一侧为远中磨牙关系、另一侧为中性关系，其余特征同该分类（上颌前牙唇倾）；双侧远中为II类1分类，不称亚类。",
+      "chapter": "安氏错𬌗分类",
+      "knowledgePoint": "安氏错𬌗分类",
+      "difficulty": 3,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0023",
+      "type": "judge",
+      "stem": "Angle 分类法未反映牙量与骨量的不调，也未包括牙颌面在长、宽、高三维方向上的综合机制。",
+      "answer": "对",
+      "explanation": "Angle 分类以上颌第一恒磨牙位置恒定和矢状磨牙关系为前提，未包含牙量骨量不调及垂直向、宽度向机制，这是其公认不足。",
+      "chapter": "安氏错𬌗分类",
+      "knowledgePoint": "安氏错𬌗分类",
+      "difficulty": 3,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0024",
+      "type": "single",
+      "stem": "毛氏II类1分类（II1）的主要表现是？",
+      "options": [
+        "后牙远中错𬌗，前牙深覆盖",
+        "后牙近中错𬌗，前牙对𬌗或反𬌗",
+        "后牙中性，前牙反𬌗",
+        "上下牙弓均狭窄"
+      ],
+      "answer": "B",
+      "explanation": "毛氏II1为上颌或上牙弓长度较小、下颌或下牙弓较大，后牙近中错𬌗、前牙对𬌗或反𬌗，颏部可前突；后牙远中伴前牙深覆盖属II2。",
+      "chapter": "毛氏错𬌗分类",
+      "knowledgePoint": "毛氏错𬌗分类",
+      "difficulty": 1,
+      "source": "口腔正畸学思维导图.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0025",
+      "type": "multiple",
+      "stem": "毛氏III类（宽度不调）包括的分类有？",
+      "options": [
+        "上牙弓宽于下牙弓，后牙深覆盖或正锁𬌗",
+        "上牙弓窄于下牙弓，后牙对𬌗、反𬌗或反锁𬌗",
+        "上下牙弓均狭窄",
+        "前牙深覆𬌗伴面下1/3过低"
+      ],
+      "answer": "ABC",
+      "explanation": "毛氏III类为宽度不调：III1上宽下窄、III2上窄下宽、III3上下均窄；前牙深覆𬌗、面下1/3过低属高度不调（IV类）。",
+      "chapter": "毛氏错𬌗分类",
+      "knowledgePoint": "毛氏错𬌗分类",
+      "difficulty": 2,
+      "source": "口腔正畸学思维导图.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0026",
+      "type": "single",
+      "stem": "毛氏I类2分类（I2）的机制与表现是？",
+      "options": [
+        "牙量相对大于骨量，牙列拥挤",
+        "上下牙弓前突",
+        "牙量相对小于骨量，牙间隙",
+        "个别牙错位"
+      ],
+      "answer": "C",
+      "explanation": "毛氏I类为牙量骨量不调，I1为牙量大于骨量致拥挤，I2为牙量小于骨量致牙间隙；个别牙错位属第V类。",
+      "chapter": "毛氏错𬌗分类",
+      "knowledgePoint": "毛氏错𬌗分类",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0027",
+      "type": "single",
+      "stem": "深覆盖II度的覆盖范围是？",
+      "options": [
+        "3mm<覆盖≤5mm",
+        "覆盖>8mm",
+        "1mm<覆盖≤3mm",
+        "5mm<覆盖≤8mm"
+      ],
+      "answer": "D",
+      "explanation": "深覆盖指上下前牙切端前后距离超过3mm，I度3~5mm、II度5~8mm、III度>8mm。",
+      "chapter": "错𬌗畸形检查与分度",
+      "knowledgePoint": "错𬌗畸形检查与分度",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0028",
+      "type": "single",
+      "stem": "深覆𬌗III度的表现是？",
+      "options": [
+        "上前牙覆盖下前牙唇面超过2/3，或下前牙切缘咬在上颌前牙舌面超过颈1/3",
+        "上前牙覆盖下前牙唇面超过切1/3不足1/2",
+        "上前牙覆盖下前牙唇面超过1/2不足2/3",
+        "上前牙覆盖下前牙唇面不足1/3"
+      ],
+      "answer": "A",
+      "explanation": "深覆𬌗I度超过切1/3不足1/2，II度超过1/2不足2/3，III度超过2/3或下前牙切缘咬在上颌前牙舌面超过颈1/3；不足1/3属正常覆𬌗。",
+      "chapter": "错𬌗畸形检查与分度",
+      "knowledgePoint": "错𬌗畸形检查与分度",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0029",
+      "type": "judge",
+      "stem": "牙列拥挤I度指牙冠宽度总和与牙弓现有弧形长度之差小于4mm。",
+      "answer": "对",
+      "explanation": "拥挤度为牙弓应有长度与现有长度之差，I度<4mm，II度4~8mm，III度>8mm。",
+      "chapter": "错𬌗畸形检查与分度",
+      "knowledgePoint": "错𬌗畸形检查与分度",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0030",
+      "type": "fill",
+      "stem": "前牙开𬌗III度指上下前牙切端垂直向间隙大于 ___ mm。",
+      "answer": "5|5mm",
+      "explanation": "开𬌗按垂直间隙分度：I度0~3mm，II度3~5mm，III度>5mm。",
+      "chapter": "错𬌗畸形检查与分度",
+      "knowledgePoint": "错𬌗畸形检查与分度",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0031",
+      "type": "single",
+      "stem": "中国人正常𬌗 Bolton 指数的前牙比和全牙比分别为？",
+      "options": [
+        "91.5%±1.51%、78.8%±1.72%",
+        "78.8%±1.72%、91.5%±1.51%",
+        "80.1%±3.9%、82.8%±4.0%",
+        "77.6%±3.0%、85.4%±3.7%"
+      ],
+      "answer": "B",
+      "explanation": "Bolton 前牙比为下颌6个前牙牙冠宽度总和/上颌6个前牙总和，正常78.8%±1.72%；全牙比91.5%±1.51%，用于诊断上下牙冠宽度是否协调。",
+      "chapter": "模型分析",
+      "knowledgePoint": "模型分析",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0032",
+      "type": "fill",
+      "stem": "每整平 1mm 的 Spee 曲线，需要约 ___ mm 的牙弓间隙。",
+      "answer": "1|1.0",
+      "explanation": "Spee 曲线每整平1mm约需1mm牙弓间隙；切牙切缘每向舌侧内收1mm则需2mm间隙。",
+      "chapter": "模型分析",
+      "knowledgePoint": "模型分析",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0033",
+      "type": "single",
+      "stem": "模型分析中，牙弓应有长度（必需间隙）是指？",
+      "options": [
+        "牙弓整体弧形长度",
+        "牙弓现有长度与预测可用间隙之和",
+        "牙弓内各牙牙冠宽度的总和",
+        "上下前牙牙冠宽度比"
+      ],
+      "answer": "C",
+      "explanation": "牙弓应有长度即各牙牙冠宽度总和（必需间隙），牙弓现有长度为沿牙弓弧形的可用间隙，两者之差为拥挤度。",
+      "chapter": "模型分析",
+      "knowledgePoint": "模型分析",
+      "difficulty": 2,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0034",
+      "type": "single",
+      "stem": "SNA 角反映的是？",
+      "options": [
+        "下颌相对于颅部的位置关系",
+        "上下颌骨间的相对位置关系",
+        "下颌体的陡度",
+        "上颌相对于颅部的前后位置关系"
+      ],
+      "answer": "D",
+      "explanation": "SNA 由蝶鞍中心、鼻根点、上牙槽座点构成，反映上颌相对颅部的前后位置，过大提示上颌前突；SNB 反映下颌位置，ANB 反映上下颌关系。",
+      "chapter": "头影测量分析",
+      "knowledgePoint": "头影测量分析",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0035",
+      "type": "single",
+      "stem": "骨性III类骨面型的头影测量特点是？",
+      "options": [
+        "ANB<0°",
+        "ANB>5°",
+        "0°<ANB≤5°",
+        "ANB=4°"
+      ],
+      "answer": "A",
+      "explanation": "矢状骨面型：I类0<ANB≤5°，II类ANB>5°，III类ANB<0°，即下颌相对上颌靠前或上颌后缩。",
+      "chapter": "头影测量分析",
+      "knowledgePoint": "头影测量分析",
+      "difficulty": 2,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0036",
+      "type": "multiple",
+      "stem": "下列属于头影测量常用平面的有？",
+      "options": [
+        "前颅底平面（SN）",
+        "眼耳平面（FH）",
+        "腭平面（PP）",
+        "下颌平面（MP）",
+        "颧牙槽嵴平面"
+      ],
+      "answer": "ABCD",
+      "explanation": "SN、FH、PP、MP 均为头影测量常用平面，其中SN相对稳定；颧牙槽嵴平面不是常用头影测量平面。",
+      "chapter": "头影测量分析",
+      "knowledgePoint": "头影测量分析",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0037",
+      "type": "judge",
+      "stem": "ANB 角在 N 点位置前后移动或上下颌骨相对颅底旋转时，可能不能真实反映上下颌骨前部的相互位置关系，此时可用 Wits 分析法。",
+      "answer": "对",
+      "explanation": "Wits 分析法由上、下牙槽座点向功能𬌗平面作垂线，以 Ao-Bo 距离反映上下颌骨前部关系，可弥补 ANB 受 N 点位置及颌骨旋转影响的不足。",
+      "chapter": "头影测量分析",
+      "knowledgePoint": "头影测量分析",
+      "difficulty": 3,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0038",
+      "type": "single",
+      "stem": "单根牙的阻抗中心位于何处？",
+      "options": [
+        "牙冠近切端1/3",
+        "牙长轴上近牙槽嵴端根长的1/3~1/2处",
+        "根尖1/3处",
+        "根分叉处"
+      ],
+      "answer": "B",
+      "explanation": "单根牙阻抗中心位于牙长轴上，约在近牙槽嵴端根长的1/3~1/2处；按公式 Y=3/5h 则为距牙槽嵴顶2/5、距根尖3/5处。",
+      "chapter": "阻抗中心与移动中心",
+      "knowledgePoint": "阻抗中心与移动中心",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0039",
+      "type": "single",
+      "stem": "多根牙的阻抗中心约位于？",
+      "options": [
+        "根分叉向冠方1~2mm处",
+        "牙槽嵴顶处",
+        "根分叉向根尖方向1~2mm处",
+        "根尖孔处"
+      ],
+      "answer": "C",
+      "explanation": "多根牙阻抗中心约在根分叉向根尖方向1~2mm处；其位置随牙根长度和牙槽嵴高度变化，不受外力作用方式影响。",
+      "chapter": "阻抗中心与移动中心",
+      "knowledgePoint": "阻抗中心与移动中心",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0040",
+      "type": "single",
+      "stem": "当矫治力产生的力矩与力之比 M/F=10 时，牙齿的移动方式是？",
+      "options": [
+        "倾斜移动",
+        "控根移动",
+        "旋转移动",
+        "整体移动"
+      ],
+      "answer": "D",
+      "explanation": "M/F=10 时牙齿接近整体平移；M/F≥12 时可实现控根（转矩）移动。阻抗中心与旋转中心的位置关系决定移动类型。",
+      "chapter": "阻抗中心与移动中心",
+      "knowledgePoint": "阻抗中心与移动中心",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0041",
+      "type": "multiple",
+      "stem": "关于阻抗中心与旋转中心，下列说法正确的有？",
+      "options": [
+        "外力作用线通过阻抗中心时，牙作平移，旋转中心距阻抗中心无穷远",
+        "以阻抗中心为圆心施加力偶时，牙作转动，旋转中心位于阻抗中心",
+        "临床上任何牙移动都可由平移和转动复合而成",
+        "旋转中心的位置取决于 M/F 的比率",
+        "阻抗中心与旋转中心是同一概念"
+      ],
+      "answer": "ABCD",
+      "explanation": "阻抗中心是约束运动的阻力中心，旋转中心是转动所围绕的点，二者不同；平移时旋转中心在无穷远，纯转动时与阻抗中心重合，临床上各类移动为二者复合，旋转中心位置由 M/F 决定。",
+      "chapter": "阻抗中心与移动中心",
+      "knowledgePoint": "阻抗中心与移动中心",
+      "difficulty": 3,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0042",
+      "type": "single",
+      "stem": "按矫治力强度划分，中度力的范围是？",
+      "options": [
+        "60~350g",
+        "小于60g",
+        "大于350g",
+        "300~1000g"
+      ],
+      "answer": "A",
+      "explanation": "轻度力<60g，中度力60~350g，重度力>350g；300~1000g 为颌骨矫形力的量级，不属于按强度划分的牙移动力。",
+      "chapter": "正畸矫治力",
+      "knowledgePoint": "正畸矫治力",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0043",
+      "type": "multiple",
+      "stem": "判断矫治力大小是否适宜的表征包括？",
+      "options": [
+        "无明显自觉疼痛，仅有发胀感",
+        "叩诊无明显疼痛",
+        "牙齿松动度不大",
+        "牙齿移动效果明显",
+        "X线片显示牙根及牙周无异常"
+      ],
+      "answer": "ABCDE",
+      "explanation": "适宜矫治力应表现为仅有发胀、无叩痛、松动度不大、牙齿按预期移动，且X线片无牙根及牙周异常；若疼痛持续或松动明显提示力过大。",
+      "chapter": "正畸矫治力",
+      "knowledgePoint": "正畸矫治力",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0044",
+      "type": "fill",
+      "stem": "固定矫治器的加力间隔时间一般为 ___ 周，活动矫治器一般为2~3周。",
+      "answer": "4~6|4-6|4～6|4至6|4到6",
+      "explanation": "固定矫治器加力间隔4~6周，活动矫治器2~3周；间断加力可避免牙周组织持续受压损伤。",
+      "chapter": "正畸矫治力",
+      "knowledgePoint": "正畸矫治力",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0045",
+      "type": "single",
+      "stem": "适宜矫治力作用下，压力侧牙槽骨的吸收方式是？",
+      "options": [
+        "间接（潜掘式）骨吸收",
+        "直接骨吸收",
+        "不发生骨吸收",
+        "仅牙骨质吸收"
+      ],
+      "answer": "B",
+      "explanation": "适宜力下压力侧牙槽骨内表面直接发生破骨吸收（直接骨吸收）；力过大时吸收发生在深部，呈潜掘式（间接骨吸收），牙齿移动反而减慢。",
+      "chapter": "牙周组织改建",
+      "knowledgePoint": "牙周组织改建",
+      "difficulty": 2,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0046",
+      "type": "judge",
+      "stem": "牙骨质的抗压能力强于牙槽骨，受压时吸收范围小、程度轻，并可由新生牙骨质较快修复。",
+      "answer": "对",
+      "explanation": "牙根表面覆盖一层未钙化的类牙骨质，对压力抵抗力强，使牙槽骨先于牙骨质吸收，这是正畸牙移动的生物学基础。",
+      "chapter": "牙周组织改建",
+      "knowledgePoint": "牙周组织改建",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0047",
+      "type": "multiple",
+      "stem": "正畸治疗中可能出现的牙体组织变化有？",
+      "options": [
+        "牙骨质吸收范围小且可由新生牙骨质修复",
+        "牙根尖出现进行性吸收使牙根变短变钝",
+        "牙髓轻度充血、对温度敏感",
+        "矫治力过大可致牙髓变性甚至坏死",
+        "正畸牙移动必然导致牙髓坏死"
+      ],
+      "answer": "ABCD",
+      "explanation": "牙骨质抗压并可再生；牙根吸收多为根尖进行性吸收；牙髓可轻度充血、敏感，力过大可致变性坏死，但并非必然坏死，矫治后多可恢复。",
+      "chapter": "牙周组织改建",
+      "knowledgePoint": "牙周组织改建",
+      "difficulty": 3,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0048",
+      "type": "single",
+      "stem": "倾斜移动时，牙周组织的最大压力区与张力区位于？",
+      "options": [
+        "根中1/3",
+        "根分叉区",
+        "牙颈部与根尖区",
+        "牙冠中部"
+      ],
+      "answer": "C",
+      "explanation": "倾斜移动时牙齿以支点为中心、牙冠与牙根反向移动，最大压力与张力区在牙根尖和牙颈部，此处最易发生吸收或损伤。",
+      "chapter": "牙周组织改建",
+      "knowledgePoint": "牙周组织改建",
+      "difficulty": 2,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0049",
+      "type": "single",
+      "stem": "功能性矫治器的最佳矫治时机是？",
+      "options": [
+        "乳牙期",
+        "替牙早期",
+        "成年以后",
+        "青春生长迸发期前1~2年"
+      ],
+      "answer": "D",
+      "explanation": "功能性矫治器利用生长发育潜力，最佳时机为青春生长迸发期前1~2年，过晚则生长潜力有限、疗效下降。",
+      "chapter": "功能性矫治器",
+      "knowledgePoint": "功能性矫治器",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0050",
+      "type": "single",
+      "stem": "肌激动器（Andresen 矫治器）一般下颌前移量与垂直打开量分别为？",
+      "options": [
+        "5mm、4mm",
+        "2mm、2mm",
+        "8mm、6mm",
+        "10mm、10mm"
+      ],
+      "answer": "A",
+      "explanation": "肌激动器一般下颌前移5mm、垂直打开4mm，两者总和在8~10mm，每4~6周复诊，每天至少戴14小时。",
+      "chapter": "功能性矫治器",
+      "knowledgePoint": "功能性矫治器",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0051",
+      "type": "fill",
+      "stem": "肌激动器每天至少戴用 ___ 小时，每4~6周复诊一次。",
+      "answer": "14|14小时|14h",
+      "explanation": "肌激动器依靠持续戴用发挥肌功能作用，一般每天至少戴14小时，每4~6周复诊加力。",
+      "chapter": "功能性矫治器",
+      "knowledgePoint": "功能性矫治器",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0052",
+      "type": "judge",
+      "stem": "Herbst 矫治器是一种固定式功能性矫治器，可功能性前移下颌。",
+      "answer": "对",
+      "explanation": "Herbst 为固定式功能矫治器，通过杆件持续前导下颌，多用于生长发育期安氏II类下颌后缩患者；肌激动器和 Twin Block 属可摘式。",
+      "chapter": "功能性矫治器",
+      "knowledgePoint": "功能性矫治器",
+      "difficulty": 2,
+      "source": "我自己排版的正畸.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0053",
+      "type": "single",
+      "stem": "与固定矫治器相比，活动矫治器的主要缺点是？",
+      "options": [
+        "患者不能自行摘戴",
+        "支抗不足，作用力单一，整体移动难",
+        "不影响发音",
+        "复诊间隔时间长"
+      ],
+      "answer": "B",
+      "explanation": "活动矫治器可自行摘戴、便于清洁、不影响美观，但支抗不足、作用力单一、牙齿移动多为倾斜移动，整体移动困难，且基托影响发音。",
+      "chapter": "活动与固定矫治器",
+      "knowledgePoint": "活动与固定矫治器",
+      "difficulty": 1,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0054",
+      "type": "judge",
+      "stem": "固定矫治器体积小、不影响发音和口语训练，但患者不能自行摘戴。",
+      "answer": "对",
+      "explanation": "固定矫治器粘固于牙面，患者不能自行取下，体积小、不影响发音、复诊间隔长，但需特别重视口腔卫生。",
+      "chapter": "活动与固定矫治器",
+      "knowledgePoint": "活动与固定矫治器",
+      "difficulty": 1,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0055",
+      "type": "single",
+      "stem": "平面导板矫治器主要适用于？",
+      "options": [
+        "上颌正常、下颌后缩的远中错𬌗",
+        "前牙反𬌗",
+        "后牙高度不足的低角型深覆𬌗",
+        "后牙锁𬌗"
+      ],
+      "answer": "C",
+      "explanation": "平面导板通过压低下前牙、伸长后牙矫治低角型深覆𬌗；上颌正常、下颌后缩的远中错𬌗应选用斜面导板。",
+      "chapter": "活动与固定矫治器",
+      "knowledgePoint": "活动与固定矫治器",
+      "difficulty": 2,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0056",
+      "type": "single",
+      "stem": "下列属于绝对支抗的是？",
+      "options": [
+        "口外唇弓",
+        "横腭杆",
+        "颌间II类牵引",
+        "种植体支抗"
+      ],
+      "answer": "D",
+      "explanation": "种植体支抗植入骨内不依赖牙齿，可提供绝对支抗；口外唇弓、横腭杆、颌间牵引均依靠牙齿或口外结构，支抗程度有限。",
+      "chapter": "支抗",
+      "knowledgePoint": "支抗",
+      "difficulty": 1,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0057",
+      "type": "multiple",
+      "stem": "加强支抗的方法包括？",
+      "options": [
+        "增加支抗牙数目",
+        "将支抗牙连成整体",
+        "上颌磨牙间加横腭杆（TPA）",
+        "使用种植体支抗",
+        "利用差动力"
+      ],
+      "answer": "ABCDE",
+      "explanation": "加强支抗可通过增加支抗牙数目、连扎成整体、加横腭杆或 Nance 弓、种植体支抗及差动力等方式实现，目的是减少支抗牙的移位。",
+      "chapter": "支抗",
+      "knowledgePoint": "支抗",
+      "difficulty": 1,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0058",
+      "type": "single",
+      "stem": "所谓“差动力增加支抗”，其原理是？",
+      "options": [
+        "单根前牙与多根后牙交互持续轻力牵引时，前牙快速倾斜移动而后牙几乎不动",
+        "增加前牙数目使后牙不动",
+        "使用重而持续力使后牙不动",
+        "拔除前牙以增强支抗"
+      ],
+      "answer": "A",
+      "explanation": "差动力指在单根牙与多根后牙之间施加交互持续轻力时，单根前牙牙周面积小、倾斜移动快，多根后牙几乎不动，从而起到支抗作用。",
+      "chapter": "支抗",
+      "knowledgePoint": "支抗",
+      "difficulty": 3,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0059",
+      "type": "single",
+      "stem": "方丝弓矫治器的第三序列弯曲只能在哪种弓丝上弯制？",
+      "options": [
+        "圆形弓丝",
+        "方形弓丝",
+        "圆丝和方丝均可",
+        "仅镍钛圆丝"
+      ],
+      "answer": "B",
+      "explanation": "第一、二序列弯曲可在圆丝或方丝上弯制，第三序列弯曲为转矩弯，只能在方形弓丝上完成，是控根移动的关键。",
+      "chapter": "方丝弓与直丝弓矫治器",
+      "knowledgePoint": "方丝弓与直丝弓矫治器",
+      "difficulty": 1,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0060",
+      "type": "single",
+      "stem": "方丝弓矫治器的第一序列弯曲包括哪两种基本类型？",
+      "options": [
+        "后倾弯和前倾弯",
+        "根舌向转矩和根唇向转矩",
+        "内收弯和外展弯",
+        "前牙轴倾弯和末端后倾弯"
+      ],
+      "answer": "C",
+      "explanation": "第一序列弯曲为水平向弯曲，包括内收弯和外展弯，用于保持牙弓生理形态；后倾弯、前倾弯属第二序列弯曲，转矩属第三序列弯曲。",
+      "chapter": "方丝弓与直丝弓矫治器",
+      "knowledgePoint": "方丝弓与直丝弓矫治器",
+      "difficulty": 1,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0061",
+      "type": "single",
+      "stem": "正常𬌗六项标准中，Spee 曲线深度正常为？",
+      "options": [
+        "2~4mm",
+        "4~6mm",
+        "大于6mm",
+        "0~2mm"
+      ],
+      "answer": "D",
+      "explanation": "正常𬌗纵𬌗曲线较平直或稍有曲度，Spee 曲线深度0~2mm；过深提示上颌牙弓可用间隙不足，需整平牙弓。",
+      "chapter": "方丝弓与直丝弓矫治器",
+      "knowledgePoint": "方丝弓与直丝弓矫治器",
+      "difficulty": 1,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0062",
+      "type": "judge",
+      "stem": "直丝弓矫治器将轴倾角、转矩角预置在托槽内，临床不需在弓丝上弯制三种序列弯曲。",
+      "answer": "对",
+      "explanation": "直丝弓矫治器通过托槽底厚度及预置的轴倾角、转矩角完成牙齿三维定位，消除了弓丝的第一、二、三序列弯曲，简化了临床操作。",
+      "chapter": "方丝弓与直丝弓矫治器",
+      "knowledgePoint": "方丝弓与直丝弓矫治器",
+      "difficulty": 2,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0063",
+      "type": "single",
+      "stem": "快速扩弓法每天将螺旋器开大多少？",
+      "options": [
+        "0.5mm",
+        "0.25mm",
+        "1mm",
+        "2mm"
+      ],
+      "answer": "A",
+      "explanation": "快速扩弓每天旋转2次、每次1/4圈（0.25mm），即每天开大0.5mm，2~3周可使腭中缝增宽约10mm。",
+      "chapter": "腭中缝扩展",
+      "knowledgePoint": "腭中缝扩展",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0064",
+      "type": "single",
+      "stem": "替牙后期（9~14岁）一般选择的扩弓方式是？",
+      "options": [
+        "慢速扩弓",
+        "快速扩弓",
+        "不扩弓",
+        "外科手术扩弓"
+      ],
+      "answer": "B",
+      "explanation": "替牙早期（6~8岁）及15岁以后宜慢速扩弓，替牙后期（9~14岁）腭中缝尚未骨性联合，宜快速扩弓。",
+      "chapter": "腭中缝扩展",
+      "knowledgePoint": "腭中缝扩展",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0065",
+      "type": "judge",
+      "stem": "15岁以后扩弓更多表现为牙齿颊向倾斜，腭中缝打开逐渐减少。",
+      "answer": "对",
+      "explanation": "随年龄增长腭中缝逐渐骨性联合，15岁后矫形扩展效果下降，扩弓主要表现为后牙颊向倾斜（正畸扩展），腭中缝打开减少。",
+      "chapter": "腭中缝扩展",
+      "knowledgePoint": "腭中缝扩展",
+      "difficulty": 3,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0066",
+      "type": "single",
+      "stem": "乳牙期早期矫治的适宜时机一般为？",
+      "options": [
+        "2岁左右",
+        "8~9岁",
+        "4岁左右",
+        "10~12岁"
+      ],
+      "answer": "C",
+      "explanation": "早期矫治时机：乳牙期4岁左右，替牙期8~9岁，颌骨畸形早期矫形治疗约10~12岁（青春生长高峰期前1~3年）。",
+      "chapter": "早期矫治",
+      "knowledgePoint": "早期矫治",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0067",
+      "type": "single",
+      "stem": "早期矫治的疗程一般不宜超过？",
+      "options": [
+        "3~6个月",
+        "1~2年",
+        "2~3年",
+        "6~12个月"
+      ],
+      "answer": "D",
+      "explanation": "早期矫治疗程不宜过长，一般不超过6~12个月，以免影响牙颌正常生长发育并增加复发风险。",
+      "chapter": "早期矫治",
+      "knowledgePoint": "早期矫治",
+      "difficulty": 1,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0068",
+      "type": "single",
+      "stem": "颌骨畸形的早期矫形治疗时机一般为？",
+      "options": [
+        "青春生长高峰期前1~3年，约10~12岁",
+        "乳牙期4岁",
+        "替牙期8~9岁",
+        "生长发育完成后18岁"
+      ],
+      "answer": "A",
+      "explanation": "颌骨早期矫形治疗应在青春生长高峰期前1~3年进行，约10~12岁，男性高峰期较女性晚约2年。",
+      "chapter": "早期矫治",
+      "knowledgePoint": "早期矫治",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0069",
+      "type": "multiple",
+      "stem": "早期矫治的有利因素包括？",
+      "options": [
+        "可利用生长发育潜力，牙周组织和颌骨可塑性大",
+        "可降低错𬌗畸形发生率及治疗难度",
+        "用简单方法、较短时间即可取得良好效果",
+        "有利于儿童身心健康成长",
+        "矫治后畸形复发可能性小"
+      ],
+      "answer": "ABCD",
+      "explanation": "早期矫治可借助生长发育潜力，方法简单、疗程短，并有利于儿童身心发育；但早期矫治后复发可能性大，常需双期矫治，故E错误。",
+      "chapter": "早期矫治",
+      "knowledgePoint": "早期矫治",
+      "difficulty": 2,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0070",
+      "type": "single",
+      "stem": "推磨牙向远中一般上颌每侧可获得多少间隙？",
+      "options": [
+        "1~2mm",
+        "3~6mm",
+        "8~10mm",
+        "10mm以上"
+      ],
+      "answer": "B",
+      "explanation": "推磨牙向远中一般上颌每侧可获得3~6mm间隙，最佳时机为第二磨牙未萌或初萌尚未建𬌗且无第三磨牙时。",
+      "chapter": "牙列拥挤与拔牙矫治",
+      "knowledgePoint": "牙列拥挤与拔牙矫治",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0071",
+      "type": "single",
+      "stem": "正畸扩展（后牙颊向倾斜）使牙弓宽度扩大，每侧可获得的间隙约为？",
+      "options": [
+        "3~4mm",
+        "4mm",
+        "1~2mm",
+        "6mm"
+      ],
+      "answer": "C",
+      "explanation": "正畸扩展通过后牙颊向倾斜每侧可得1~2mm间隙；功能性扩展（颊屏）牙弓宽度增加可达4mm；矫形扩展则打开腭中缝。",
+      "chapter": "牙列拥挤与拔牙矫治",
+      "knowledgePoint": "牙列拥挤与拔牙矫治",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0072",
+      "type": "judge",
+      "stem": "选择拔牙矫治时，高角型病例的拔牙标准可适当放宽，低角型病例应从严掌握。",
+      "answer": "对",
+      "explanation": "高角型病例切牙宜直立、磨牙易前移，拔牙间隙关闭较易，拔牙标准可放宽；低角型病例前牙多深覆𬌗、切牙宜代偿性唇倾，拔牙应从严。",
+      "chapter": "牙列拥挤与拔牙矫治",
+      "knowledgePoint": "牙列拥挤与拔牙矫治",
+      "difficulty": 3,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0073",
+      "type": "multiple",
+      "stem": "邻面去釉的适应证包括？",
+      "options": [
+        "轻中度牙弓间隙不足，尤其不宜拔牙的低角病例",
+        "牙齿较大或上下牙弓牙齿大小比例失调",
+        "口腔健康良好、牙少有龋坏",
+        "成年患者",
+        "存在明显龋坏倾向"
+      ],
+      "answer": "ABCD",
+      "explanation": "邻面去釉适用于轻中度间隙不足、牙冠比例失调、口腔卫生良好及成年患者；存在明显龋坏倾向或釉质发育不良为禁忌证。",
+      "chapter": "牙列拥挤与拔牙矫治",
+      "knowledgePoint": "牙列拥挤与拔牙矫治",
+      "difficulty": 2,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0074",
+      "type": "single",
+      "stem": "功能性前牙反𬌗的鉴别特点是？",
+      "options": [
+        "下颌不能后退至前牙切对切",
+        "下颌闭合道呈规则圆滑弧形",
+        "前牙代偿性唇舌倾明显",
+        "下颌可后退至上下前牙切对切"
+      ],
+      "answer": "D",
+      "explanation": "功能性前牙反𬌗为下颌功能性前移，下颌可后退至前牙切对切，闭合道不规则；骨性者下颌多不能后退，闭合道规则，并伴前牙代偿。",
+      "chapter": "前牙反𬌗",
+      "knowledgePoint": "前牙反𬌗",
+      "difficulty": 2,
+      "source": "口腔正畸学思维导图.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0075",
+      "type": "single",
+      "stem": "骨性前牙反𬌗的前牙代偿表现通常是？",
+      "options": [
+        "上前牙唇倾、下前牙舌倾",
+        "上前牙舌倾、下前牙唇倾",
+        "上下前牙均唇倾",
+        "上下前牙均舌倾"
+      ],
+      "answer": "A",
+      "explanation": "骨性III类反𬌗常有前牙代偿，上前牙代偿性唇倾、下前牙代偿性舌倾；相反组合多见于牙性错位。",
+      "chapter": "前牙反𬌗",
+      "knowledgePoint": "前牙反𬌗",
+      "difficulty": 3,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0076",
+      "type": "judge",
+      "stem": "功能性前牙反𬌗下颌闭合道不规则，下颌不能后退至前牙对刃关系。",
+      "answer": "错",
+      "explanation": "功能性前牙反𬌗下颌闭合道不规则但下颌可后退至前牙切对切；下颌不能后退、闭合道呈规则圆滑弧形是骨性前牙反𬌗的特点。",
+      "chapter": "前牙反𬌗",
+      "knowledgePoint": "前牙反𬌗",
+      "difficulty": 2,
+      "source": "口腔正畸学思维导图.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0077",
+      "type": "single",
+      "stem": "正畸矫治后的保持期一般至少为？",
+      "options": [
+        "6个月",
+        "2年",
+        "1年",
+        "5年"
+      ],
+      "answer": "B",
+      "explanation": "保持期一般至少2年，部分病例需永久或半永久保持；保持时间因错𬌗类型、生长潜力和矫治方式而异。",
+      "chapter": "保持与复发",
+      "knowledgePoint": "保持与复发",
+      "difficulty": 1,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0078",
+      "type": "single",
+      "stem": "下列哪种情况通常需要永久或半永久保持？",
+      "options": [
+        "前后牙反𬌗矫治后",
+        "阻生牙开展间隙后",
+        "扩弓矫治后",
+        "上颌生长已停止的病例"
+      ],
+      "answer": "C",
+      "explanation": "永久或半永久保持包括扩弓矫治、散在间隙较多、严重扭转、上颌中切牙间隙；前后牙反𬌗、上颌生长停止病例及阻生牙开展间隙多属不保持或短期保持。",
+      "chapter": "保持与复发",
+      "knowledgePoint": "保持与复发",
+      "difficulty": 3,
+      "source": "口腔正畸学 笔记.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0079",
+      "type": "fill",
+      "stem": "严重扭转牙矫治后，可行牙颈部周围纤维 ___ 术，以减少复发并缩短保持时间。",
+      "answer": "切断|切断术|环切",
+      "explanation": "扭转牙复发与牙颈部牙周纤维牵拉有关，可行牙颈部周围纤维切断术，减少复发并缩短保持时间。",
+      "chapter": "保持与复发",
+      "knowledgePoint": "保持与复发",
+      "difficulty": 3,
+      "source": "正畸KK.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0080",
+      "type": "single",
+      "stem": "小范围牙移动（MTM）的牙齿移动距离一般在？",
+      "options": [
+        "1mm以内",
+        "5mm以内",
+        "10mm以内",
+        "2~3mm以内"
+      ],
+      "answer": "D",
+      "explanation": "MTM 指移动距离小、目标单一、方法简单的成人正畸，牙移动距离一般在2~3mm以内，常配合修复治疗。",
+      "chapter": "成人正畸",
+      "knowledgePoint": "成人正畸",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0081",
+      "type": "single",
+      "stem": "成年人正畸治疗对牙周条件的要求是？",
+      "options": [
+        "牙槽骨吸收不超过1/2且牙周病处于静止期",
+        "牙槽骨吸收不超过2/3且处于活动期",
+        "牙槽骨吸收超过1/2",
+        "无需考虑牙周状况"
+      ],
+      "answer": "A",
+      "explanation": "成人正畸要求牙周炎症已控制、牙槽骨吸收不超过根长1/2且处于静止期，否则正畸力可加重牙周破坏。",
+      "chapter": "成人正畸",
+      "knowledgePoint": "成人正畸",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0082",
+      "type": "single",
+      "stem": "正畸治疗中牙釉质脱矿最好发的牙位是？",
+      "options": [
+        "上颌中切牙",
+        "上颌侧切牙",
+        "下颌中切牙",
+        "下颌第一磨牙"
+      ],
+      "answer": "B",
+      "explanation": "正畸患者牙釉质脱矿发病率达50%~60%，上颌前牙最易发生，其中侧切牙发病率最高，与远离唾液腺开口、酸性物质缓冲差有关。",
+      "chapter": "正畸口腔保健",
+      "knowledgePoint": "正畸口腔保健",
+      "difficulty": 2,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    },
+    {
+      "id": "kqzj-0083",
+      "type": "single",
+      "stem": "正畸治疗中牙釉质脱矿的发病率约为？",
+      "options": [
+        "10%~20%",
+        "30%~40%",
+        "50%~60%",
+        "80%~90%"
+      ],
+      "answer": "C",
+      "explanation": "正畸患者牙釉质脱矿发病率高达50%~60%，采取防治措施后可下降30%~40%，好发于上颌侧切牙。",
+      "chapter": "正畸口腔保健",
+      "knowledgePoint": "正畸口腔保健",
+      "difficulty": 1,
+      "source": "正畸小知识点和数字题.txt",
+      "subject": "口腔正畸学"
+    }
+  ]
+}

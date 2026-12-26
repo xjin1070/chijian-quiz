@@ -1,0 +1,5 @@
+// 齿间刷题 安卓端 · 根构建脚本
+// Gradle 9.9.1 + AGP 9.5.1 + JDK 17，纯 Java、零 androidx 依赖
+plugins {
+    id 'com.android.application' version '9.5.1' apply false
+}
