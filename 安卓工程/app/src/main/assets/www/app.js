@@ -7,8 +7,8 @@
 
   var Core = window.QuizCore;
   var STORAGE_KEY = 'cjq_state_v1';
-  var APP_VERSION = '1.1.0';
-  var APP_VERSION_CODE = 2;
+  var APP_VERSION = '1.1.1';
+  var APP_VERSION_CODE = 3;
   // 应用内更新清单（与仓库根目录 update.json 对应）；主源失败时尝试备用 CDN
   var UPDATE_JSON_URLS = [
     'https://raw.githubusercontent.com/xjin1070/chijian-quiz/main/update.json',

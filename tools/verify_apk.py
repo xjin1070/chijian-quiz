@@ -5,7 +5,7 @@
 Usage:
     python tools\\verify_apk.py [apk_path]
 
-Default apk: 安卓工程\\交付\\齿间刷题-安卓-v1.1.0.apk
+Default apk: 安卓工程\\交付\\齿间刷题-安卓-v1.1.1.apk
 Exit codes: 0 all PASS, 1 some FAIL, 2 apk not found.
 """
 import hashlib
@@ -17,15 +17,15 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DEFAULT_APK = os.path.join(ROOT, "安卓工程", "交付", "齿间刷题-安卓-v1.1.0.apk")
+DEFAULT_APK = os.path.join(ROOT, "安卓工程", "交付", "齿间刷题-安卓-v1.1.1.apk")
 WEB_DIR = os.path.join(ROOT, "刷题软件")
 SDK = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "Android", "Sdk")
 WWW_FILES = ["index.html", "styles.css", "core.js", "app.js", "bank.js"]
 ALLOW_DIFF = {"app.js"}  # 安卓桥改了 exportState，允许不同
 
 EXPECT_PACKAGE = "com.chijian.quiz"
-EXPECT_VERSION_NAME = "1.1.0"
-EXPECT_VERSION_CODE = "2"
+EXPECT_VERSION_NAME = "1.1.1"
+EXPECT_VERSION_CODE = "3"
 EXPECT_MIN_SDK = "26"
 EXPECT_TARGET_SDK = "34"
 EXPECT_LABEL = "齿间刷题"

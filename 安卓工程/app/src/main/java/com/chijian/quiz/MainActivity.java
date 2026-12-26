@@ -64,10 +64,10 @@ public class MainActivity extends Activity {
     private static final String TAG = "ChijianQuiz";
 
     /** 与 versionName 保持一致，JS 桥 AndroidApp.getVersion() 返回该值。 */
-    private static final String VERSION = "1.1.0";
+    private static final String VERSION = "1.1.1";
 
     /** 与 build.gradle 的 versionCode 保持一致，用于和 update.json 比较。 */
-    private static final int VERSION_CODE = 2;
+    private static final int VERSION_CODE = 3;
 
     /** 应用内更新清单（仓库根目录 update.json）；主源失败时尝试备用 CDN。 */
     private static final String UPDATE_JSON_URL =
