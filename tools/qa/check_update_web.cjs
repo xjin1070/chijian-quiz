@@ -12,6 +12,11 @@ const PAGE = path.join(ROOT, '刷题软件', 'index.html');
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const { chromium } = require(path.join(ROOT, 'tools', 'qa', 'node_modules', 'playwright'));
 
+// 从网页主脚本读取 APP_VERSION，避免每次升版本号都要改测试
+const WEB_DIR = path.join(ROOT, '刷题软件');
+const MAIN_JS = require('fs').readdirSync(WEB_DIR).find((n) => n.endsWith('.js') && n !== 'bank.js' && n !== 'core.js');
+const APP_VERSION = (/APP_VERSION\s*=\s*'([^']+)'/.exec(require('fs').readFileSync(path.join(WEB_DIR, MAIN_JS), 'utf8')) || [])[1] || '';
+
 let failed = 0;
 function check(name, cond, detail) {
   if (cond) console.log('PASS  ' + name + (detail ? '  — ' + detail : ''));
@@ -35,7 +40,7 @@ function check(name, cond, detail) {
   await page.click('.side-link[href="#me"]');
   await page.waitForSelector('[data-testid="me"]');
   const meText = await page.locator('[data-testid="me"]').innerText();
-  check('我的页显示版本号 v1.1.0', meText.includes('v1.1.0'), (meText.match(/v1\.\d+\.\d+/g) || []).join(','));
+  check('我的页显示版本号 v' + APP_VERSION, !!APP_VERSION && meText.includes('v' + APP_VERSION), (meText.match(/v\d+\.\d+\.\d+/g) || []).join(','));
   check('我的页有「检查更新」按钮', (await page.locator('[data-act="check-update"]').count()) === 1);
   await page.click('[data-act="check-update"]');
   await page.waitForFunction(() => {
@@ -43,7 +48,7 @@ function check(name, cond, detail) {
     return m && m.classList.contains('open') && /已是最新版本|发现新版本|检查更新失败/.test(m.innerText);
   }, null, { timeout: 15000 });
   const modalText = await page.locator('#modal-root').innerText();
-  check('网页版检查更新：弹出「已是最新版本」（线上 update.json 为 1.1.0）', modalText.includes('已是最新版本'), modalText.replace(/\n+/g, ' | ').slice(0, 80));
+  check('网页版检查更新：弹出「已是最新版本」（线上 update.json 与当前版本一致）', modalText.includes('已是最新版本'), modalText.replace(/\n+/g, ' | ').slice(0, 80));
   await page.screenshot({ path: path.join(ROOT, 'docs', 'screenshots', 'check-update-web.png') });
   check('网页版检查更新全程无 console error', errors.length === 0, errors.join(' | '));
   await context.close();

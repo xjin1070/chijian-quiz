@@ -8,6 +8,7 @@ import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.graphics.Typeface;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
@@ -17,7 +18,12 @@ import android.os.Environment;
 import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.provider.Settings;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.Window;
 import android.webkit.ConsoleMessage;
@@ -30,9 +36,9 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import android.widget.Toast;
-
-import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -64,10 +70,10 @@ public class MainActivity extends Activity {
     private static final String TAG = "ChijianQuiz";
 
     /** 与 versionName 保持一致，JS 桥 AndroidApp.getVersion() 返回该值。 */
-    private static final String VERSION = "1.1.1";
+    private static final String VERSION = "1.2.0";
 
     /** 与 build.gradle 的 versionCode 保持一致，用于和 update.json 比较。 */
-    private static final int VERSION_CODE = 3;
+    private static final int VERSION_CODE = 4;
 
     /** 应用内更新清单（仓库根目录 update.json）；主源失败时尝试备用 CDN。 */
     private static final String UPDATE_JSON_URL =
@@ -94,12 +100,15 @@ public class MainActivity extends Activity {
     private long lastBackPressedAt = 0L;
     private boolean debuggable = false;
     private boolean updateCheckRunning = false;
+    private boolean startupUpdatePromptShown = false;
+    private UpdateStore updateStore;
     private File pendingInstallFile;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         debuggable = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        updateStore = new UpdateStore(this);
 
         configureWindow();
 
@@ -111,8 +120,9 @@ public class MainActivity extends Activity {
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl(START_URL);
         }
-        // 应用内更新：启动后静默检查一次（失败不打扰）
-        webView.postDelayed(() -> checkForUpdate(false), 1500L);
+        // 应用内更新：首屏后 1500 ms 静默跑更新流程
+        //   Phase A（新版本首启「更新说明」，只展示一次）→ Phase B（检查更新，有新版才提示，其余静默）
+        webView.postDelayed(this::runStartupUpdateFlow, 1500L);
     }
 
     /* ------------------------------------------------------------------ *
@@ -516,16 +526,17 @@ public class MainActivity extends Activity {
     }
 
     /* ------------------------------------------------------------------ *
-     * 应用内更新：update.json → 弹窗提示 → 下载 APK → 拉起系统安装器
+     * 应用内更新（update.json v1.2 + versions 版本历史）
+     *   Phase A：新版本首启 → 「已更新到 vX」跨版本累积更新说明，只展示一次
+     *   Phase B：检查更新 → 「发现新版本」→ 下载 APK（校验大小 + SHA-256）→ 拉起系统安装器
+     * 规则见 docs\更新推送规格_v1.2.md；判定逻辑为 tools\update_rules.cjs 的 Java 移植（UpdateRules）。
      * ------------------------------------------------------------------ */
 
-    private static final class UpdateInfo {
-        int versionCode;
-        String versionName;
-        String apkUrl;
-        String sha256;
-        String notes;
-        long apkSize;
+    /** 下载后的大小 / SHA-256 校验不通过（不安装、删半成品）。 */
+    private static final class VerifyException extends IOException {
+        VerifyException(String message) {
+            super(message);
+        }
     }
 
     @SuppressWarnings("deprecation")
@@ -542,9 +553,132 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void applyPatchNow(UpdateRules.PatchNow patch) {
+        if (updateStore != null) {
+            updateStore.applyPatchNow(patch);
+        }
+    }
+
+    private void applyPatchAfterShow(UpdateRules.PatchAfterShow patch) {
+        if (updateStore != null) {
+            updateStore.applyPatchAfterShow(patch);
+        }
+    }
+
     /**
-     * 检查更新。userInitiated=false：启动时静默检查，失败不提示；
-     * userInitiated=true：网页「检查更新」触发，会提示 “已是最新版本 / 检查失败”。
+     * 启动更新流程（onCreate 后 1500 ms 调用）。
+     * Phase A 需要展示「更新说明」时先拉清单；否则直接进入 Phase B。
+     */
+    private void runStartupUpdateFlow() {
+        if (isFinishing()) {
+            return;
+        }
+        UpdateRules.State state = updateStore.readState();
+        // 先按「无清单」预判：不需要展示时直接进入 Phase B（不额外拉清单）
+        UpdateRules.WhatsNewDecision dry =
+                UpdateRules.decideWhatsNew(null, UpdateRules.PLATFORM_ANDROID, VERSION_CODE, state);
+        if (!dry.waitManifest) {
+            applyPatchNow(dry.patchNow);
+            if (dry.patchAfterShow != null) {
+                applyPatchAfterShow(dry.patchAfterShow);
+            }
+            checkForUpdate(false);
+            return;
+        }
+        // 需要展示更新说明：拉清单（主源 → 备源 → last_good 缓存）
+        new Thread(() -> {
+            final UpdateRules.Manifest mf = isNetworkAvailable() ? fetchManifest(true) : null;
+            runOnUiThread(() -> handleWhatsNewManifest(mf));
+        }, "chijian-whatsnew").start();
+    }
+
+    /** Phase A：拿到清单（或 null）后判定是否展示「更新说明」。 */
+    private void handleWhatsNewManifest(UpdateRules.Manifest mf) {
+        if (isFinishing()) {
+            return;
+        }
+        UpdateRules.State state = updateStore.readState();
+        UpdateRules.WhatsNewDecision d =
+                UpdateRules.decideWhatsNew(mf, UpdateRules.PLATFORM_ANDROID, VERSION_CODE, state);
+        applyPatchNow(d.patchNow);
+        if (d.waitManifest) {
+            // 清单不可用：已记 pendingFromVersionCode，水位不动；本次启动静默，下次启动续上
+            return;
+        }
+        if (d.show) {
+            showWhatsNewDialog(d);
+            return;
+        }
+        if (d.patchAfterShow != null) {
+            applyPatchAfterShow(d.patchAfterShow);
+        }
+        checkForUpdate(false);
+    }
+
+    /** 弹窗 A：新版本首启「更新说明」（§7.2），单按钮「知道了」。 */
+    private void showWhatsNewDialog(final UpdateRules.WhatsNewDecision d) {
+        if (isFinishing()) {
+            return;
+        }
+        final UpdateRules.WhatsNewModel model = UpdateRules.buildWhatsNewModel(d.entries, d.fromCode, d.toCode);
+        float density = getResources().getDisplayMetrics().density;
+        TextView content = new TextView(this);
+        content.setPadding((int) (22 * density), (int) (12 * density), (int) (22 * density), (int) (8 * density));
+        content.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        content.setLineSpacing(0f, 1.35f);
+        content.setText(buildWhatsNewText(model));
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(content);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(model.title)
+                .setView(scroll)
+                .setPositiveButton(model.confirmText, null)
+                .create();
+        dialog.setOnShowListener(dlg -> {
+            // 弹窗真正显示后才推进水位 / 清 pending（只展示一次）
+            if (d.patchAfterShow != null) {
+                applyPatchAfterShow(d.patchAfterShow);
+            }
+        });
+        dialog.setOnDismissListener(dlg -> {
+            // 关闭（知道了 / 返回键）后 600 ms 再做 Phase B
+            if (!isFinishing() && webView != null) {
+                webView.postDelayed(() -> checkForUpdate(false), 600L);
+            }
+        });
+        dialog.show();
+    }
+
+    /** 弹窗 A 的可滚动正文（副标题 + 每个版本一节，按 versionCode 升序）。 */
+    private CharSequence buildWhatsNewText(UpdateRules.WhatsNewModel model) {
+        SpannableStringBuilder sb = new SpannableStringBuilder();
+        int s0 = sb.length();
+        sb.append(model.subtitle).append("\n\n");
+        sb.setSpan(new ForegroundColorSpan(0xFF5B6770), s0, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        for (int i = 0; i < model.sections.size(); i++) {
+            UpdateRules.WhatsNewSection sec = model.sections.get(i);
+            int h0 = sb.length();
+            sb.append(sec.heading);
+            int h1 = sb.length();
+            sb.setSpan(new StyleSpan(Typeface.BOLD), h0, h1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            if (sec.date != null && !sec.date.isEmpty()) {
+                int d0 = sb.length();
+                sb.append("    ").append(sec.date);
+                sb.setSpan(new ForegroundColorSpan(0xFF7A868C), d0, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            sb.append("\n");
+            for (String item : sec.items) {
+                sb.append("• ").append(item).append("\n");
+            }
+            sb.append("\n");
+        }
+        return sb;
+    }
+
+    /**
+     * Phase B：检查更新。
+     * userInitiated=false：启动时静默检查（仅 has-update 弹窗，其余静默，允许 last_good 缓存）；
+     * userInitiated=true：网页「检查更新」触发（toast 提示五种状态，必须联网成功，不用缓存）。
      */
     private void checkForUpdate(final boolean userInitiated) {
         if (updateCheckRunning) {
@@ -561,48 +695,52 @@ public class MainActivity extends Activity {
             showToast("正在检查更新…");
         }
         new Thread(() -> {
-            final UpdateInfo info = fetchUpdateInfo();
+            final UpdateRules.Manifest mf = fetchManifest(!userInitiated);
             runOnUiThread(() -> {
                 updateCheckRunning = false;
-                if (info == null) {
-                    if (userInitiated) {
-                        showToast("检查更新失败：无法获取更新信息");
-                    }
+                if (isFinishing()) {
                     return;
                 }
-                if (info.versionCode > VERSION_CODE) {
-                    showUpdateDialog(info);
+                UpdateRules.UpdateDecision dec =
+                        UpdateRules.decideUpdate(mf, UpdateRules.PLATFORM_ANDROID, VERSION_CODE);
+                if ("has-update".equals(dec.kind)) {
+                    if (userInitiated || !startupUpdatePromptShown) {
+                        startupUpdatePromptShown = true;
+                        showUpdateDialog(dec.latest);
+                    }
                 } else if (userInitiated) {
-                    showToast("已是最新版本 v" + VERSION);
+                    showToast(UpdateRules.manualMessage(dec, VERSION_CODE, VERSION));
                 }
             });
         }, "chijian-update-check").start();
     }
 
-    /** 读取 update.json（主源 + 备用 CDN），解析失败返回 null。 */
-    private UpdateInfo fetchUpdateInfo() {
+    /** 拉取并规范化 update.json：主源 → 备源；allowCache=true 时两源失败后回退 last_good（24 h TTL）。 */
+    private UpdateRules.Manifest fetchManifest(boolean allowCache) {
         String[] urls = new String[]{UPDATE_JSON_URL, UPDATE_JSON_URL_FALLBACK};
-        for (String url : urls) {
-            // 加时间戳绕过 CDN 缓存（raw.githubusercontent 约 5 分钟、jsDelivr 更久），保证发版后尽快被检测到
-            String bust = url + "?ts=" + System.currentTimeMillis();
-            String body = httpGetText(bust);
+        String[] names = new String[]{"raw", "jsdelivr"};
+        long now = System.currentTimeMillis();
+        for (int i = 0; i < urls.length; i++) {
+            // 加时间戳避开 CDN 缓存（raw.githubusercontent 约 5 分钟、jsDelivr 更久）
+            String body = httpGetText(urls[i] + "?ts=" + System.currentTimeMillis());
             if (body == null) {
                 continue;
             }
-            try {
-                JSONObject o = new JSONObject(body.trim());
-                UpdateInfo info = new UpdateInfo();
-                info.versionCode = o.optInt("versionCode", 0);
-                info.versionName = o.optString("versionName", "");
-                info.apkUrl = o.optString("apkUrl", "");
-                info.sha256 = o.optString("sha256", "");
-                info.notes = o.optString("notes", "");
-                info.apkSize = o.optLong("apkSize", 0L);
-                if (info.versionCode > 0 && info.apkUrl.startsWith("https://")) {
-                    return info;
-                }
-            } catch (Exception e) {
-                Log.w(TAG, "update.json 解析失败: " + url, e);
+            UpdateRules.Manifest mf = UpdateRules.normalizeManifest(body);
+            if (mf == null) {
+                Log.w(TAG, "update.json 无法解析: " + urls[i]);
+                continue;
+            }
+            if (updateStore != null) {
+                updateStore.saveLastGood(body, now, names[i]);
+            }
+            return mf;
+        }
+        if (allowCache && updateStore != null) {
+            UpdateRules.Manifest cached = updateStore.loadLastGood(System.currentTimeMillis());
+            if (cached != null) {
+                Log.i(TAG, "两源均失败，使用 last_good 缓存清单");
+                return cached;
             }
         }
         return null;
@@ -624,7 +762,7 @@ public class MainActivity extends Activity {
                 while ((n = in.read(buf)) > 0) {
                     total += n;
                     if (total > 256 * 1024) {
-                        break; // 清单不会很大，超过上限视为异常
+                        return null; // 清单不会很大，超过上限视为异常（丢弃该源）
                     }
                     bos.write(buf, 0, n);
                 }
@@ -642,7 +780,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** 手动跟随 301/302/303/307/308 跳转（GitHub Release 下载会跳到 CDN）。 */
+    /** 手动跟随 301/302/303/307/308 跳转（GitHub Release 下载会跳到 CDN），最多 5 跳。 */
     private static HttpURLConnection openFollowingRedirects(String url, int timeoutMs) throws IOException {
         String current = url;
         for (int i = 0; i < 5; i++) {
@@ -650,7 +788,7 @@ public class MainActivity extends Activity {
             conn.setConnectTimeout(timeoutMs);
             conn.setReadTimeout(timeoutMs);
             conn.setInstanceFollowRedirects(false);
-            conn.setRequestProperty("User-Agent", "ChijianQuizAndroid/" + VERSION);
+            conn.setRequestProperty("User-Agent", "ChijianQuiz/" + VERSION);
             int code = conn.getResponseCode();
             if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
                 String loc = conn.getHeaderField("Location");
@@ -671,35 +809,50 @@ public class MainActivity extends Activity {
         throw new IOException("重定向次数过多");
     }
 
-    private void showUpdateDialog(final UpdateInfo info) {
+    /** 弹窗 B：「发现新版本」（§7.3）。 */
+    private void showUpdateDialog(final UpdateRules.Entry latest) {
         if (isFinishing()) {
             return;
         }
+        final UpdateRules.UpdatePromptModel m =
+                UpdateRules.buildUpdatePromptModel(latest, VERSION_CODE, VERSION);
         StringBuilder sb = new StringBuilder();
-        if (info.notes != null && !info.notes.isEmpty()) {
-            sb.append(info.notes).append("\n\n");
+        if (m.summary != null && !m.summary.isEmpty()) {
+            sb.append(m.summary).append("\n\n");
         }
-        sb.append("当前版本 v").append(VERSION).append(" → 新版本 v").append(info.versionName);
-        if (info.apkSize > 0) {
-            sb.append("\n安装包大小：")
-                    .append(String.format(Locale.ROOT, "%.2f MB", info.apkSize / 1048576.0));
+        if (!m.changes.isEmpty()) {
+            for (String c : m.changes) {
+                sb.append("- ").append(c).append('\n');
+            }
+            sb.append('\n');
         }
-        sb.append("\n数据不受影响，覆盖安装后学习记录保留。");
+        sb.append(m.versionLine).append('\n');
+        if (m.sizeLine != null && !m.sizeLine.isEmpty()) {
+            sb.append(m.sizeLine).append('\n');
+        }
+        sb.append(m.keepDataLine);
         new AlertDialog.Builder(this)
-                .setTitle("发现新版本 v" + info.versionName)
+                .setTitle(m.title)
                 .setMessage(sb.toString())
-                .setPositiveButton("立即更新", (d, w) -> startUpdateDownload(info))
-                .setNegativeButton("稍后", null)
+                .setPositiveButton(m.positiveText, (d, w) -> startUpdateDownload(latest))
+                .setNegativeButton(m.negativeText, null)
                 .show();
     }
 
-    private void startUpdateDownload(final UpdateInfo info) {
+    private void startUpdateDownload(final UpdateRules.Entry latest) {
+        final UpdateRules.Asset asset = latest.android;
+        if (asset == null) {
+            showToast("检查更新失败：该平台暂无可用更新包");
+            return;
+        }
         if (!isNetworkAvailable()) {
             showToast("当前无网络连接，无法下载更新");
             return;
         }
+        final String label = latest.versionName.isEmpty()
+                ? String.valueOf(latest.versionCode) : latest.versionName;
         final AlertDialog progress = new AlertDialog.Builder(this)
-                .setTitle("正在下载 v" + info.versionName)
+                .setTitle("正在下载 v" + label)
                 .setMessage("准备下载…")
                 .setCancelable(false)
                 .create();
@@ -707,14 +860,20 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             File outFile = null;
             String error = null;
+            boolean badPackage = false;
             try {
-                outFile = downloadApk(info, progress);
+                outFile = downloadApk(latest, asset, progress);
+            } catch (VerifyException ve) {
+                badPackage = true;
+                error = "安装包校验不通过";
+                Log.w(TAG, "下载校验失败", ve);
             } catch (Exception e) {
                 error = e.getMessage() == null ? e.toString() : e.getMessage();
                 Log.w(TAG, "下载更新失败", e);
             }
             final File resultFile = outFile;
             final String resultError = error;
+            final boolean resultBad = badPackage;
             runOnUiThread(() -> {
                 try {
                     progress.dismiss();
@@ -722,7 +881,7 @@ public class MainActivity extends Activity {
                     // 已关闭则忽略
                 }
                 if (resultFile == null) {
-                    showToast("下载失败：" + resultError);
+                    showToast(resultBad ? "下载失败：安装包校验不通过" : "下载失败：" + resultError);
                     return;
                 }
                 installApk(resultFile);
@@ -741,8 +900,9 @@ public class MainActivity extends Activity {
         });
     }
 
-    /** 下载到 getExternalFilesDir(DOWNLOADS)/update/，校验大小与 SHA-256 后返回文件。 */
-    private File downloadApk(final UpdateInfo info, final AlertDialog progress) throws Exception {
+    /** 下载到 getExternalFilesDir(DOWNLOADS)/update/，校验大小与 SHA-256 后返回文件（§5.5）。 */
+    private File downloadApk(final UpdateRules.Entry latest, final UpdateRules.Asset asset,
+                             final AlertDialog progress) throws Exception {
         File base = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
         if (base == null) {
             base = getFilesDir();
@@ -751,16 +911,18 @@ public class MainActivity extends Activity {
         if (!dir.exists() && !dir.mkdirs()) {
             throw new IOException("无法创建更新目录");
         }
-        String name = "chijian-quiz-" + info.versionName + ".apk";
+        String versionName = latest.versionName.isEmpty()
+                ? String.valueOf(latest.versionCode) : latest.versionName;
+        String name = "chijian-quiz-" + versionName + ".apk";
         File tmp = new File(dir, name + ".part");
         File out = new File(dir, name);
-        HttpURLConnection conn = openFollowingRedirects(info.apkUrl, 10000);
+        HttpURLConnection conn = openFollowingRedirects(asset.url, 10000);
         try {
             int code = conn.getResponseCode();
             if (code != 200) {
                 throw new IOException("HTTP " + code);
             }
-            long total = info.apkSize > 0 ? info.apkSize : conn.getContentLength();
+            long total = asset.size > 0 ? asset.size : conn.getContentLength();
             InputStream in = conn.getInputStream();
             FileOutputStream fos = new FileOutputStream(tmp);
             long done = 0;
@@ -781,13 +943,13 @@ public class MainActivity extends Activity {
                 fos.close();
                 in.close();
             }
-            if (info.apkSize > 0 && done != info.apkSize) {
-                throw new IOException("安装包大小不符");
+            if (asset.size > 0 && done != asset.size) {
+                throw new VerifyException("安装包校验不通过");
             }
-            if (info.sha256 != null && !info.sha256.isEmpty()) {
+            if (asset.sha256 != null && !asset.sha256.isEmpty()) {
                 String digest = sha256Of(tmp);
-                if (!digest.equalsIgnoreCase(info.sha256)) {
-                    throw new IOException("SHA-256 校验失败");
+                if (!digest.equalsIgnoreCase(asset.sha256)) {
+                    throw new VerifyException("安装包校验不通过");
                 }
             }
             if (out.exists()) {
